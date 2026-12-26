@@ -33,3 +33,12 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+
+# Android signing and local build state
+key.properties
+keystore.properties
+.ksp/
+
+# Machine-local evidence storage mapping
+/evidence.local.json

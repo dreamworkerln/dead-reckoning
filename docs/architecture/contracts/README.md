@@ -1,0 +1,10 @@
+# Cross-cutting contracts (L3)
+
+Здесь помещаются принятые общие нормы, применимые к нескольким подсистемам:
+зависимости, ownership/lifetime, модель исполнения, synchronization, resource
+budgets, ошибки, диагностика, shutdown, security — по необходимости проекта.
+В настоящий момент конкретные контракты не заданы. Не создавать фиктивные
+спецификации. Связанные компоненты: [SYSTEM_MAP](../SYSTEM_MAP.md).
+
+Shared L3 используется через ссылки из L2, не копированием норм.
+См. [DOCUMENTATION](../../development/DOCUMENTATION.md).
