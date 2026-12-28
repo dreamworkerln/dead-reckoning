@@ -14,7 +14,7 @@ class CiPlanTests(unittest.TestCase):
 
     def test_server_uses_canonical_entrypoint(self):
         text = (ROOT / ".github/workflows/ci.yml").read_text()
-        expected = "run: ./tools/ci.sh ${{ github.event_name == 'push' && 'fast' || 'full' }}"
+        expected = "run: ./tools/ci.sh ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full ci]') && 'fast' || 'full' }}"
         self.assertEqual([line.strip() for line in text.splitlines()
                           if line.strip().startswith("run:")], ["run: |", expected])
         self.assertEqual(text.count("if:"), 1)
