@@ -9,4 +9,4 @@ complexity:
     threshold: 300
   CyclomaticComplexMethod:
     active: true
-    threshold: 15
+    threshold: 16  # Detekt 1.23.8 reports at equality.

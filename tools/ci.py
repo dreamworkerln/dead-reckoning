@@ -15,7 +15,7 @@ FAST = (
     (PYTHON, "tools/check_toolchain.py"),
     ("./gradlew", "--no-daemon", ":navigation-core:test", ":host-tools:test",
      ":navigation-core:ktlintCheck", ":host-tools:ktlintCheck", ":app:ktlintCheck",
-     "detektSources", "sourceMetrics", "moduleGraph", ":navigation-core:koverXmlReport"),
+     "detektSources", "sourceMetrics", "moduleGraph", "qualityFixtures", ":navigation-core:koverXmlReport"),
     (PYTHON, "tools/quality.py"),
 )
 FULL = FAST + (

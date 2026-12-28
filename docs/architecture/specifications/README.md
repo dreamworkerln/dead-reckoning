@@ -7,3 +7,5 @@
 
 Совмещённый L2/L3: адресуемый `## L2 <id>` и отдельный `## L3 ...`
 согласно [DOCUMENTATION](../../development/DOCUMENTATION.md).
+
+Начальный проект использует совмещённые карточки L2/L3; все текущие черновики доступны через [system cards](../systems/README.md#planned-mechanisms-draft). Общие нормы — [measurement contract](../contracts/MEASUREMENT_CONTRACT.md).

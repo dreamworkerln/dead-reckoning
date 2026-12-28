@@ -1,10 +1,12 @@
 # dead-reckoning
 
-Android-приложение на Kotlin.
+Экспериментальное Android-приложение на Kotlin: автомобильная навигация Dead Reckoning по OBD-II, IMU и offline OSM с коррекцией GNSS. Стартовый режим — путевой счётчик до манёвра; архитектура пока в проектировании.
 
 [Правила агента](AGENTS.md) · [План](ROADMAP.md) · [Текущее состояние](PROGRESS.md)
 
 ## Навигация
+
+- Product: [Requirements](docs/REQUIREMENTS.md), [Architecture overview](docs/ARCHITECTURE.md).
 
 - Architecture: [SYSTEM_MAP](docs/architecture/SYSTEM_MAP.md),
   [documentation policy](docs/development/DOCUMENTATION.md).

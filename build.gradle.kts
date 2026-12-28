@@ -46,20 +46,13 @@ allprojects {
     }
 }
 
-tasks.register("moduleGraph") {
-    doLast {
-        val output = file("build/reports/modules.tsv")
-        output.parentFile.mkdirs()
-        output.printWriter().use { writer ->
-            subprojects.forEach { module ->
-                module.configurations.filter { it.isCanBeResolved && it.name.endsWith("Classpath", true) }
-                    .filter { it.name.matches(Regex("(debug|release|test)?(compile|runtime)Classpath", RegexOption.IGNORE_CASE)) }
-                    .forEach { config ->
-                        config.incoming.resolutionResult.allComponents.forEach { component ->
-                            writer.println(listOf(module.name, config.name, component.id.displayName).joinToString("\t"))
-                        }
-                    }
-            }
-        }
+apply(from = "tools/module-graph.gradle.kts")
+
+tasks.register<Exec>("qualityFixtures") {
+    dependsOn("moduleGraph")
+    doFirst {
+        environment("DETEKT_CP", detektCli.asPath)
+        environment("PARSER_CP", kotlinParser.asPath)
+        commandLine("python3", "tools/quality_fixtures.py")
     }
 }

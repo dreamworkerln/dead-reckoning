@@ -11,6 +11,12 @@ class QualityTests(unittest.TestCase):
     def test_graph(self):
         rows = Path("tools/tests/graph.tsv").read_text().splitlines()
         boundaries(rows)
+        for dep in ("com.google.android:android:4.1.1.4", "androidx.core:core:1.0", "org.robolectric:android-all:1"):
+            with self.assertRaisesRegex(ValueError, " -> "):
+                boundaries(rows + ["navigation-core\truntimeClasspath\t" + dep])
+        with self.assertRaisesRegex(ValueError, "Missing edge"):
+            boundaries([row.replace("host-tools\tcompileClasspath\tproject :navigation-core",
+                                    "host-tools\tcompileClasspath\tproject :host-tools") for row in rows])
         for source, target in (("navigation-core", "app"), ("host-tools", "app"),
                                ("app", "host-tools"), ("navigation-core", "host-tools")):
             with self.assertRaisesRegex(ValueError, " -> "):

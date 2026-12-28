@@ -97,3 +97,4 @@
 
 | Scope | Required document |
 | --- | --- |
+| Проектирование, реализация, рефакторинг и ревью исходников | [Coding standards](docs/development/CODING_STANDARDS.md) |

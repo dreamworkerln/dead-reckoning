@@ -2,7 +2,11 @@
 
 | ID | Title | Status | Current specification | Supersedes / superseded by |
 | --- | --- | --- | --- | --- |
-| — | Пока нет записей | — | — | — |
+| [ADR-001](ADR-001-odometry-first.md) | Автомобильная одометрия вместо двойного интегрирования IMU | Draft | [L3 vehicle-odometry](../architecture/systems/vehicle-odometry.md#l3-vehicle-odometry) | — |
+| [ADR-002](ADR-002-road-constrained.md) | Ограничение дорожным графом и несколько гипотез | Draft | [L3 road-graph](../architecture/systems/road-graph.md#l3-road-graph) | — |
+| [ADR-003](ADR-003-portable-core-replay.md) | Независимое Kotlin-ядро и запись/replay с начала проекта | Accepted | [L3 measurement-coordination](../architecture/systems/measurement-coordination.md#l3-measurement-coordination) | — |
+| [ADR-004](ADR-004-continuous-fusion.md) | Непрерывная коррекция Dead Reckoning по GNSS | Draft | [L3 gnss-fusion](../architecture/systems/gnss-fusion.md#l3-gnss-fusion) | — |
+| [ADR-005](ADR-005-unified-route-format.md) | Единый внутренний формат маршрута | Accepted | [Route JSON v1](../architecture/contracts/ROUTE_FORMAT.md) | — |
 
 Сохранять ID при миграции. Формат новых файлов `ADR-NNN-topic.md`, уникальный
 числовой ID, не переиспользовать старый номер. Решение и исторический контекст

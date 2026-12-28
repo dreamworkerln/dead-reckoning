@@ -14,6 +14,7 @@ ALLOWED = {
 
 def boundaries(rows):
     seen = set()
+    edges = set()
     for row in rows:
         module, config, component = row.rstrip().split("\t")
         seen.add((module, config))
@@ -21,12 +22,22 @@ def boundaries(rows):
             target = component.removeprefix("project :")
             if target != module and target not in ALLOWED[module]:
                 raise ValueError(f"{module} -> {component}")
-        if module != "app" and component.startswith(("android:", "androidx.", "com.android.")):
+            if target != module:
+                edges.add((module, config, target))
+        group = component.split(":")[0]
+        if module != "app" and (
+            group.startswith(("android.", "androidx.", "com.android.", "com.google.android."))
+            or group in {"android", "androidx", "com.android", "com.google.android", "org.robolectric"}
+            or component.endswith(".aar")
+        ):
             raise ValueError(f"{module} -> {component}")
     for module in ALLOWED:
         for variant in (("debug", "release") if module == "app" else ("",)):
             for kind in ("compileClasspath", "runtimeClasspath"):
                 name = variant + kind[0].upper() + kind[1:] if variant else kind
+                for target in ALLOWED[module]:
+                    if (module, name, target) not in edges:
+                        raise ValueError(f"Missing edge {module}:{name} -> {target}")
                 if (module, name) not in seen:
                     raise ValueError(f"Missing graph {module}:{name}")
 
