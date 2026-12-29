@@ -1,8 +1,13 @@
 name: CI
 on:
   push:
-  pull_request:
+    branches: [master]
   workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full commit SHA of the selected branch
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -10,6 +15,15 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - name: Verify branch and checkout
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "$GITHUB_REF_TYPE" = branch
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          fi
       - name: Prepare JDK and SDK
         shell: bash
         run: |
@@ -19,7 +33,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" "platform-tools"
       - name: Canonical checks
         shell: bash
-        run: ./tools/ci.sh ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full ci]') && 'fast' || 'full' }}
+        run: ./tools/ci.sh full
       - name: Reports
         if: always()
         uses: actions/upload-artifact@v4

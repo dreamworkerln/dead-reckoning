@@ -13,12 +13,12 @@ FAST = (
     (PYTHON, "tools/reviews.py", "check"),
     (PYTHON, "-m", "unittest", "discover", "-s", "tools/tests"),
     (PYTHON, "tools/check_toolchain.py"),
-    ("./gradlew", "--no-daemon", ":navigation-core:test", ":host-tools:test",
-     ":navigation-core:ktlintCheck", ":host-tools:ktlintCheck", ":app:ktlintCheck",
-     "detektSources", "sourceMetrics", "moduleGraph", "qualityFixtures", ":navigation-core:koverXmlReport"),
-    (PYTHON, "tools/quality.py"),
+    ("./gradlew", "--no-daemon", ":navigation-core:test", ":host-tools:test", ":app:testDebugUnitTest"),
 )
 FULL = FAST + (
+    ("./gradlew", "--no-daemon", ":navigation-core:ktlintCheck", ":host-tools:ktlintCheck", ":app:ktlintCheck",
+     "detektSources", "sourceMetrics", "moduleGraph", "qualityFixtures", ":navigation-core:koverXmlReport"),
+    (PYTHON, "tools/quality.py"),
     ("./gradlew", "--no-daemon", ":navigation-core:build", ":host-tools:build",
      ":app:lintDebug", ":app:assembleDebug", ":app:assembleRelease",
      ":navigation-core:koverXmlReport", ":host-tools:koverXmlReport"),

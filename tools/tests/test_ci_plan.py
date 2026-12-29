@@ -14,8 +14,13 @@ SPEC.loader.exec_module(CI)
 WORKFLOW = """name: CI
 on:
   push:
-  pull_request:
+    branches: [master]
   workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full commit SHA of the selected branch
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -23,6 +28,15 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - name: Verify branch and checkout
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "$GITHUB_REF_TYPE" = branch
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          fi
       - name: Prepare JDK and SDK
         shell: bash
         run: |
@@ -32,7 +46,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" "platform-tools"
       - name: Canonical checks
         shell: bash
-        run: ./tools/ci.sh ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full ci]') && 'fast' || 'full' }}
+        run: ./tools/ci.sh full
       - name: Reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -51,9 +65,8 @@ export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
 exec python3 tools/ci.py "$@"
 """
-FAST_LINES = ['+ $PYTHON tools/docs.py check', '+ $PYTHON tools/tasks.py check', '+ $PYTHON tools/reviews.py check', '+ $PYTHON -m unittest discover -s tools/tests', '+ $PYTHON tools/check_toolchain.py', '+ ./gradlew --no-daemon :navigation-core:test :host-tools:test :navigation-core:ktlintCheck :host-tools:ktlintCheck :app:ktlintCheck detektSources sourceMetrics moduleGraph qualityFixtures :navigation-core:koverXmlReport', '+ $PYTHON tools/quality.py']
-FULL_EXTRA = ['+ ./gradlew --no-daemon :navigation-core:build :host-tools:build :app:lintDebug :app:assembleDebug :app:assembleRelease :navigation-core:koverXmlReport :host-tools:koverXmlReport']
-
+FAST_LINES = ['+ $PYTHON tools/docs.py check', '+ $PYTHON tools/tasks.py check', '+ $PYTHON tools/reviews.py check', '+ $PYTHON -m unittest discover -s tools/tests', '+ $PYTHON tools/check_toolchain.py', '+ ./gradlew --no-daemon :navigation-core:test :host-tools:test :app:testDebugUnitTest']
+FULL_EXTRA = ['+ ./gradlew --no-daemon :navigation-core:ktlintCheck :host-tools:ktlintCheck :app:ktlintCheck detektSources sourceMetrics moduleGraph qualityFixtures :navigation-core:koverXmlReport', '+ $PYTHON tools/quality.py', '+ ./gradlew --no-daemon :navigation-core:build :host-tools:build :app:lintDebug :app:assembleDebug :app:assembleRelease :navigation-core:koverXmlReport :host-tools:koverXmlReport']
 
 def expected_plan(profile):
     lines = FAST_LINES + (FULL_EXTRA if profile == "full" else [])
@@ -80,6 +93,12 @@ class CiPlanTests(unittest.TestCase):
 
     def test_reject_plan_drift(self):
         for before, after in (
+            ("branches: [master]", "branches: [master, dev]"),
+            ("branches: [master]", "branches: [master, 'dev_*']"),
+            ("  push:", "  pull_request:\n  push:"),
+            ("./tools/ci.sh full", "./tools/ci.sh fast"),
+            ("workflow_dispatch:", "workflow_dispatch_disabled:"),
+            ('test "$EXPECTED_SHA" = "$GITHUB_SHA"', 'true'),
             ("sudo apt-get update", "./tools/ci.sh fast\n          sudo apt-get update"),
             ("./tools/ci.sh", "./tools/ci.sh --plan"),
             ("shell: bash", "if: false\n        shell: bash"),
@@ -101,8 +120,12 @@ class CiPlanTests(unittest.TestCase):
                      ":navigation-core:koverXmlReport", ":host-tools:koverXmlReport"):
             self.assertIn(task, argv)
 
-    def test_quality_gate_required_in_both_profiles(self):
-        self.assertIn((CI.PYTHON, "tools/quality.py"), CI.plan("fast"))
+    def test_only_full_runs_heavy_checks(self):
+        self.assertNotIn((CI.PYTHON, "tools/quality.py"), CI.plan("fast"))
+        for task in ("ktlintCheck", "detektSources", "sourceMetrics", "moduleGraph",
+                     "qualityFixtures", "koverXmlReport", "lintDebug", "assembleRelease"):
+            self.assertNotIn(task, str(CI.plan("fast")))
+            self.assertIn(task, str(CI.plan("full")))
         self.assertIn((CI.PYTHON, "tools/quality.py"), CI.plan("full"))
 
 

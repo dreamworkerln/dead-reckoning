@@ -43,24 +43,26 @@
     {
       "id": "BUILD",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/AAR_LOCAL_FULL.md"
     },
     {
       "id": "QUALITY",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/AAR_LOCAL_FULL.md"
     },
     {
       "id": "CI_PARITY",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/AAR_LOCAL_FULL.md"
     },
     {
       "id": "LOCAL_FULL",
       "required": true,
-      "result": "INCONCLUSIVE",
-      "evidence": "evidence/PARTIAL_CHECKPOINT.md",
-      "reason": "Exit 2, отсутствует Gradle Wrapper; Gradle tasks не выполнялись"
+      "result": "PASS",
+      "evidence": "evidence/AAR_LOCAL_FULL.md"
     },
     {
       "id": "SERVER_FULL",
@@ -70,7 +72,7 @@
   ],
   "blockers": [
     {
-      "reason": "REVIEW_002/F001: повторное независимое ревью проверки AAR после локального Full",
+      "reason": "REVIEW_003 GREEN на 7e7e30d. AC-06 ожидает ручного Full итоговой dev по поручению владельца",
       "since": "2026-12-29"
     }
   ]
@@ -179,3 +181,7 @@ PR [#1](https://github.com/dreamworkerln/dead-reckoning/pull/1), head 9a6072ec94
 ### 2026-12-29 · REVIEW_002/F001
 
 [Повторное ревью](../../reviews/REVIEW_002_P0_A_RE_REVIEW/REVIEW.md) воспроизвело пропуск AAR. Проверка читает тип и имя разрешённых артефактов JVM. Для воспроизведения запустить ./gradlew qualityFixtures. Временный Maven-репозиторий содержит AAR с произвольной группой и контрольный JAR. Отдельно проверяются core и host-tools. Исторический server PASS на eed9719 относится к предыдущей ревизии. Для нового кандидата серверная проверка не запускалась.
+
+### 2026-12-29 · Переход на dev
+
+[REVIEW_003](../../reviews/REVIEW_003_P0_A_AAR_RE_REVIEW/REVIEW.md) GREEN и [локальный Full](evidence/AAR_LOCAL_FULL.md) на 7e7e30d подтверждают исправление F001. Для интеграции с обновлённым CI применяется локальный Fast. SERVER_FULL итоговой dev ожидает отдельного поручения. До проверки AC-06 задача открыта.
