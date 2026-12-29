@@ -7,8 +7,8 @@
   "id": "TODO_003",
   "title": "P0-B: вычислительное ядро DR-1D",
   "design": "ACCEPTED",
-  "execution": "IN_PROGRESS",
-  "verification": "NOT_RUN",
+  "execution": "IMPLEMENTED",
+  "verification": "PASS",
   "created": "2026-12-28",
   "updated": "2026-12-28",
   "architecture_coverage": {
@@ -31,7 +31,7 @@
         "action": "EXTEND"
       }
     ],
-    "result": "NOT_RUN",
+    "result": "PASS",
     "assessment": "#architecture-coverage"
   },
   "milestone": "DR-1D/P0",
@@ -42,7 +42,7 @@
     {
       "id": "ADR-001",
       "relation": "IMPLEMENTS",
-      "scope": "Путь автомобиля: проверенный direct counter или интеграл скорости; ADR остаётся Draft до принятия перед реализацией."
+      "scope": "Путь автомобиля: проверенный direct counter или интеграл скорости; Принят принцип одометрии; точность оборудования проверяется отдельно."
     },
     {
       "id": "ADR-003",
@@ -59,22 +59,26 @@
     {
       "id": "CORE_UNIT",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/CORE.md"
     },
     {
       "id": "CORE_DETERMINISM",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/CORE.md"
     },
     {
       "id": "QUALITY",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/CORE.md"
     },
     {
       "id": "LOCAL_FULL",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/CORE.md"
     }
   ]
 }
@@ -119,7 +123,11 @@
 
 ## Architecture Coverage
 
-Draft assessment: CHANGE, scope B (первая реализация уже предусмотренных механизмов). L1 имеются, L2/L3 доступны по ссылкам Scope; L4 логика и тесты отсутствуют (только инфраструктурный smoke). Затронутые механизмы в metadata. Перед implementation принять соответствующий scope контрактов, перед closure проверить фактическую реализацию и обратные связи L1–L4. Результат NOT_RUN; никакого PASS по структурному checker.
+CHANGE · PASS. Для measurement-coordination, vehicle-odometry, route-input и navigation-guidance сверены L1 SYSTEM_MAP и L2/L3 в Scope. L4: SessionEngine сериализует вход, SessionReducer проверяет время, MeasurementUpdate соединяет интеграл и guidance. В каждом L2 указаны Kotlin-файлы, тесты и [evidence](evidence/CORE.md). Механизмы остаются Partial за пределами JVM P0-B. Отдельная приёмка владельца ожидается.
+
+## Result
+
+AC-01–08 реализованы и проверены локально. [Итоговые отчёты](evidence/CORE.md). Следующий шаг — приёмка владельцем.
 
 ## Решение владельца / next action
 

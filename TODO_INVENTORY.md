@@ -15,7 +15,7 @@ No tasks scheduled.
 | --- | --- | --- | --- | --- | --- |
 | [TODO_001](todos/TODO_001_INITIAL_DESIGN/TODO.md) | Первичный дизайн Dead Reckoning | DRAFT | IN_PROGRESS | NOT_RUN | READY |
 | [TODO_002](todos/TODO_002_P0_A_BUILD_CI/TODO.md) | P0-A: инфраструктура Kotlin/JVM и Android, единый CI | ACCEPTED | CLOSED | PASS | — |
-| [TODO_003](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) | P0-B: вычислительное ядро DR-1D | ACCEPTED | IN_PROGRESS | NOT_RUN | READY |
+| [TODO_003](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) | P0-B: вычислительное ядро DR-1D | ACCEPTED | IMPLEMENTED | PASS | READY |
 | [TODO_004](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) | P0-C: симулятор поездки и Linux CLI/JSONL RPC | DRAFT | OPEN | NOT_RUN | WAITING |
 | [TODO_005](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md) | P0-D: checkpoint, журнал поездок и детерминированный Replay | DRAFT | OPEN | NOT_RUN | WAITING |
 | [TODO_006](todos/TODO_006_P0_E_ROUTE_INPUT/TODO.md) | P0-E: редактор и импорт маршрутов Яндекс/OSM | DRAFT | OPEN | NOT_RUN | WAITING |
