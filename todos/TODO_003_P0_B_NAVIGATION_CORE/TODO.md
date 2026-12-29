@@ -7,7 +7,7 @@
   "id": "TODO_003",
   "title": "P0-B: вычислительное ядро DR-1D",
   "design": "ACCEPTED",
-  "execution": "OPEN",
+  "execution": "IN_PROGRESS",
   "verification": "NOT_RUN",
   "created": "2026-12-28",
   "updated": "2026-12-28",

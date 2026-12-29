@@ -1,6 +1,6 @@
 # ADR-001: Автомобильная одометрия вместо двойного интегрирования IMU
 
-- Status: Draft
+- Status: Accepted
 - Date: 2026-12-26
 
 ## Context
@@ -21,7 +21,7 @@
 
 ## Current specification and requirements
 
-[Requirements](../REQUIREMENTS.md). Проект решения зафиксирован в [TODO первичного дизайна](../../todos/TODO_001_INITIAL_DESIGN/TODO.md), согласование ещё требуется.
+[Requirements](../REQUIREMENTS.md). Владелец принял принцип одометрии в составе TODO_003 от 2026-12-28. Фактический источник и параметры оборудования требуют проверки в G.
 
 - [vehicle-odometry](../architecture/systems/vehicle-odometry.md#l3-vehicle-odometry)
 - [attitude-estimation](../architecture/systems/attitude-estimation.md#l3-attitude-estimation)
