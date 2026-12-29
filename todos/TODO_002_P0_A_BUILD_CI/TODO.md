@@ -9,7 +9,7 @@
   "title": "P0-A: инфраструктура Kotlin/JVM и Android, единый CI",
   "design": "ACCEPTED",
   "execution": "PARTIAL",
-  "verification": "INCONCLUSIVE",
+  "verification": "PARTIAL",
   "created": "2026-12-27",
   "updated": "2026-12-28",
   "architecture_coverage": {
