@@ -40,6 +40,8 @@ project(':host-tools') {
 project(':navigation-core') {
     dependencies {
         implementation 'com.google.android:android:4.1.1.4'
+        implementation 'org.example:android-archive:1.0@aar'
+        implementation 'org.example:portable:1.0@jar'
     }
 }
 apply from: 'module-graph.gradle.kts'
@@ -52,16 +54,30 @@ apply from: 'module-graph.gradle.kts'
     (repo / "android-4.1.1.4.pom").write_text(
         "<project><modelVersion>4.0.0</modelVersion><groupId>com.google.android</groupId>"
         "<artifactId>android</artifactId><version>4.1.1.4</version></project>")
+    for artifact, ext in (("android-archive", "aar"), ("portable", "jar")):
+        dest = folder / "repo/org/example" / artifact / "1.0"
+        dest.mkdir(parents=True)
+        with ZipFile(dest / f"{artifact}-1.0.{ext}", "w") as archive:
+            archive.writestr("AndroidManifest.xml" if ext == "aar" else "META-INF/MANIFEST.MF", "")
+        (dest / f"{artifact}-1.0.pom").write_text(
+            "<project><modelVersion>4.0.0</modelVersion><groupId>org.example</groupId>"
+            f"<artifactId>{artifact}</artifactId><version>1.0</version><packaging>{ext}</packaging></project>")
     run([str(ROOT / "gradlew"), "--no-daemon", "--offline", "--max-workers=1", "moduleGraph"], folder)
     rows = (folder / "build/reports/modules.tsv").read_text().splitlines()
-    try:
-        boundaries(sorted(rows, key=lambda row: not row.startswith("navigation-core")))
-    except ValueError as exc:
-        if "navigation-core -> com.google.android:android:4.1.1.4" not in str(exc):
-            raise
-    else:
-        raise AssertionError("Android dependency accepted")
-    boundaries([row for row in rows if "com.google.android:android:" not in row])
+    for module in ("navigation-core", "host-tools"):
+        for rejected in ("com.google.android:android:4.1.1.4", "android-archive-1.0.aar"):
+            isolated = [row for row in rows if row.startswith(module + "\truntimeClasspath\t")
+                        and rejected in row]
+            try:
+                boundaries(isolated)
+            except ValueError as exc:
+                if not str(exc).startswith(module + " -> ") or rejected not in str(exc):
+                    raise AssertionError(f"Missing rejection for {module}: {rejected}") from exc
+            else:
+                raise AssertionError(f"Accepted {module}: {rejected}")
+    if not any("portable-1.0.jar" in row for row in rows):
+        raise AssertionError("Missing JAR control")
+    boundaries([row for row in rows if "com.google.android:android:" not in row and "android-archive" not in row])
 
 
 def complexity_fixture(folder):

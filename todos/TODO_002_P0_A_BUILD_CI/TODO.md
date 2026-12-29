@@ -5,7 +5,7 @@
 ```json
 {
   "id": "TODO_002",
-  "origin_findings": ["REVIEW_001/F001", "REVIEW_001/F002", "REVIEW_001/F003", "REVIEW_001/F004"],
+  "origin_findings": ["REVIEW_001/F001", "REVIEW_001/F002", "REVIEW_001/F003", "REVIEW_001/F004", "REVIEW_002/F001"],
   "title": "P0-A: инфраструктура Kotlin/JVM и Android, единый CI",
   "design": "ACCEPTED",
   "execution": "PARTIAL",
@@ -70,8 +70,8 @@
   ],
   "blockers": [
     {
-      "reason": "Wrapper создан владельцем и проверен SHA-256; в агентской среде ./gradlew --version не может скачать distribution (java.net.SocketException: Операция не позволена). Требуется прогреть project-local Gradle cache из обычного терминала; dependency resolution не проверен.",
-      "since": "2026-12-27"
+      "reason": "REVIEW_002/F001: повторное независимое ревью проверки AAR после локального Full",
+      "since": "2026-12-29"
     }
   ]
 }
@@ -175,3 +175,7 @@ PR [#1](https://github.com/dreamworkerln/dead-reckoning/pull/1), head 9a6072ec94
 ### 2026-12-28 · REVIEW_001 · remediation F001–F004
 
 [Независимое ревью](../../reviews/REVIEW_001_P0_A_PR1/REVIEW.md) с исходным вердиктом RED. Все четыре замечания исправляются в TODO_002. F001 — опубликованные договорённости, карточки и evidence с исключением личных данных, локального чата, аппаратного probe и сырых экспериментов. F002 — разрешённые графы, обязательная связь с ядром, запрет платформенных артефактов и файлов, отказ при unresolved. F003 — проверка полного workflow, entrypoint и аргументов обоих профилей. F004 — порог Detekt 16 при включительной семантике и парные проверки сложности 14/15/16 в qualityFixtures. До повторного review приёмка открыта.
+
+### 2026-12-29 · REVIEW_002/F001
+
+[Повторное ревью](../../reviews/REVIEW_002_P0_A_RE_REVIEW/REVIEW.md) воспроизвело пропуск AAR. Проверка читает тип и имя разрешённых артефактов JVM. Для воспроизведения запустить ./gradlew qualityFixtures. Временный Maven-репозиторий содержит AAR с произвольной группой и контрольный JAR. Отдельно проверяются core и host-tools. Исторический server PASS на eed9719 относится к предыдущей ревизии. Для нового кандидата серверная проверка не запускалась.

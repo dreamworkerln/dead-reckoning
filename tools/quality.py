@@ -28,7 +28,8 @@ def boundaries(rows):
         if module != "app" and (
             group.startswith(("android.", "androidx.", "com.android.", "com.google.android."))
             or group in {"android", "androidx", "com.android", "com.google.android", "org.robolectric"}
-            or component.endswith(".aar")
+            or component.lower().endswith(".aar")
+            or component.lower().startswith("artifact:aar:")
         ):
             raise ValueError(f"{module} -> {component}")
     for module in ALLOWED:

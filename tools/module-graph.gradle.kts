@@ -17,6 +17,16 @@ tasks.register("moduleGraph") {
                     check(config.allDependencies.none { it is FileCollectionDependency }) {
                         "File dependency in ${module.name}:${config.name}"
                     }
+                    // Component coordinates omit packaging, including explicit @aar requests.
+                    if (module.name != "app") {
+                        config.incoming.artifacts.artifacts.forEach { artifact ->
+                            val type = artifact.variant.attributes.getAttribute(
+                                org.gradle.api.artifacts.type.ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE
+                            ).orEmpty()
+                            val identity = "artifact:$type:${artifact.file.name}"
+                            writer.println(listOf(module.name, config.name, identity).joinToString("\t"))
+                        }
+                    }
                     graph.allComponents.forEach { component ->
                         writer.println(listOf(module.name, config.name, component.id.displayName).joinToString("\t"))
                     }
