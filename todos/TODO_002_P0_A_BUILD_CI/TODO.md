@@ -8,10 +8,10 @@
   "origin_findings": ["REVIEW_001/F001", "REVIEW_001/F002", "REVIEW_001/F003", "REVIEW_001/F004", "REVIEW_002/F001"],
   "title": "P0-A: инфраструктура Kotlin/JVM и Android, единый CI",
   "design": "ACCEPTED",
-  "execution": "PARTIAL",
-  "verification": "PARTIAL",
+  "execution": "CLOSED",
+  "verification": "PASS",
   "created": "2026-12-27",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "architecture_coverage": {
     "impact": "NONE",
     "mechanisms": [
@@ -28,7 +28,7 @@
         "action": "AFFECTED"
       }
     ],
-    "result": "NOT_RUN",
+    "result": "PASS",
     "assessment": "#architecture-coverage"
   },
   "milestone": "DR-1D/P0",
@@ -44,38 +44,33 @@
       "id": "BUILD",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/AAR_LOCAL_FULL.md"
+      "evidence": "evidence/DEV_ACCEPTANCE.md"
     },
     {
       "id": "QUALITY",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/AAR_LOCAL_FULL.md"
+      "evidence": "evidence/DEV_ACCEPTANCE.md"
     },
     {
       "id": "CI_PARITY",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/AAR_LOCAL_FULL.md"
+      "evidence": "evidence/DEV_ACCEPTANCE.md"
     },
     {
       "id": "LOCAL_FULL",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/AAR_LOCAL_FULL.md"
+      "evidence": "evidence/DEV_ACCEPTANCE.md"
     },
     {
       "id": "SERVER_FULL",
-      "required": true,
+      "required": false,
       "result": "NOT_RUN"
     }
   ],
-  "blockers": [
-    {
-      "reason": "REVIEW_003 GREEN на 7e7e30d. AC-06 ожидает ручного Full итоговой dev по поручению владельца",
-      "since": "2026-12-29"
-    }
-  ]
+  "blockers": []
 }
 ```
 
@@ -101,7 +96,7 @@
 - AC-03: ktlint, статический анализ, Android Lint, метрики из TESTING и coverage реально проходят и генерируют машиночитаемые отчёты. Fixtures ниже/на/выше каждой согласованной границы подтверждают WARNING неблокирующий, ERROR блокирующий; отсутствующий обязательный инструмент не считается PASS. Отчёт покрытия проверяет line/branch на непустой fixture, предложенные 80/70 применяются к production core после появления его логики. Не приписывать empty scaffold покрытие 100%. Gate QUALITY.
 - AC-04: локальный и серверный Full используют ровно один канонический план/исполнитель; тест паритета обнаруживает расхождение списка проверок/аргументов/политики блокировки/skip или server-only/local-only обязательной проверки. Fast отдельный профиль, targeted subset отдельно маркирован. Gate CI_PARITY.
 - AC-05: после implementation запустить локальный Full для существующего scope, достоверно приложить отчёты и exact checkpoint; обязательные проверки не скрываются под skip из-за отсутствующих зависимостей. Gate LOCAL_FULL.
-- AC-06: после отдельного разрешения на публикацию и remote CI проверить тот же Full на сервере и сопоставить plan, версии, scope и результат с локальным исполнением. Gate SERVER_FULL, до фактического подтверждения остаётся открытым. Не закрывать задачу по локальному smoke. Все gates NOT_RUN сейчас.
+- AC-06: по решению владельца для P0-A dev серверный Full необязателен. Для релиза master обязателен.
 
 ## Plan
 
@@ -182,6 +177,10 @@ PR [#1](https://github.com/dreamworkerln/dead-reckoning/pull/1), head 9a6072ec94
 
 [Повторное ревью](../../reviews/REVIEW_002_P0_A_RE_REVIEW/REVIEW.md) воспроизвело пропуск AAR. Проверка читает тип и имя разрешённых артефактов JVM. Для воспроизведения запустить ./gradlew qualityFixtures. Временный Maven-репозиторий содержит AAR с произвольной группой и контрольный JAR. Отдельно проверяются core и host-tools. Исторический server PASS на eed9719 относится к предыдущей ревизии. Для нового кандидата серверная проверка не запускалась.
 
-### 2026-12-29 · Переход на dev
+### 2026-12-29 · Приёмка dev
 
-[REVIEW_003](../../reviews/REVIEW_003_P0_A_AAR_RE_REVIEW/REVIEW.md) GREEN и [локальный Full](evidence/AAR_LOCAL_FULL.md) на 7e7e30d подтверждают исправление F001. Для интеграции с обновлённым CI применяется локальный Fast. SERVER_FULL итоговой dev ожидает отдельного поручения. До проверки AC-06 задача открыта.
+[Итоговая проверка](evidence/DEV_ACCEPTANCE.md) и [REVIEW_003](../../reviews/REVIEW_003_P0_A_AAR_RE_REVIEW/REVIEW.md). Зависимость TODO_003 от A выполнена.
+
+## Result
+
+Инфраструктура JVM/Android и профили CI приняты по локальному Full и независимым ревью с адресным исключением AC-06. [Evidence](evidence/DEV_ACCEPTANCE.md).
