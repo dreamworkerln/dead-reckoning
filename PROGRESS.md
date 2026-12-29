@@ -10,7 +10,7 @@ Starter из agent-driven-development dev 43b9544 ранее установле�
 
 [TODO_002 P0-A](todos/TODO_002_P0_A_BUILD_CI/TODO.md) — ACCEPTED / PARTIAL / INCONCLUSIVE; локальная targeted Gradle проверка прошла по отчёту коллеги, Full заблокирован quality_pending; [evidence](todos/TODO_002_P0_A_BUILD_CI/evidence/PARTIAL_CHECKPOINT.md).
 
-[TODO_003 P0-B](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) — DRAFT / OPEN / NOT_RUN; подготовлен scope и AC pure Kotlin/JVM ядра, hard dependency TODO_002. Согласованные граничные правила перенесены в L3; принятие конкретной карточки и полномочия реализации отдельно.
+[TODO_003 P0-B](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) — ACCEPTED / IN_PROGRESS. Kotlin/JVM: маршрут, измерения, одометрия, корректировка и прогнозы. Проверка на синтетических данных.
 
 [TODO_004 P0-C](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) — DRAFT / OPEN / NOT_RUN; сценарий/SIM, host CLI/RPC и AC; зависит от TODO_003. Формат C5 и конкретные AC ожидают утверждения.
 

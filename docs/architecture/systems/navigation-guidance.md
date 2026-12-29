@@ -3,8 +3,8 @@
 ## L2 navigation-guidance
 
 - Design: Draft
-- Implementation: Planned
-- Verification: Not tested
+- Implementation: Partial
+- Verification: Partial
 - Scope: Путевой счётчик / guidance / события манёвра; предлагаемый механизм, до реализации.
 
 ### Purpose and capabilities
@@ -13,7 +13,11 @@ DR-1D с ручной целью, позже расстояние по изве�
 
 ### Owner and boundaries
 
-Guidance state machine; владеет целями, остатком пути и однократными alert events. Фактических исходников пока нет.
+Guidance state machine; владеет целями, остатком пути и однократными alert events. В P0-B реализована вычислительная часть.
+
+### Implementation scope
+
+События и речевое намерение принадлежат ядру. Выполнение TTS остаётся во внешнем слое. [Guidance](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/Guidance.kt), [SessionEngine](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/SessionEngine.kt), [MeasurementUpdate](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/MeasurementUpdate.kt) и [GuidanceTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/GuidanceTest.kt). Общие проверки переходов — [SessionTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/SessionTest.kt). События принимает один владелец, снимки выдаются синхронно.
 
 ### Interfaces
 
@@ -30,9 +34,9 @@ Distance estimate/quality, user targets, optional route state → remaining dist
 | Role | Reference |
 | --- | --- |
 | Specification | [L3 navigation-guidance](#l3-navigation-guidance) |
-| Source | None: реализация отсутствует |
-| Tests | None: тесты ещё не созданы |
-| Evidence | None: проверки поведения не проводились |
+| Source | [Kotlin Guidance](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/Guidance.kt) |
+| Tests | [GuidanceTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/GuidanceTest.kt) |
+| Evidence | [Core JVM](../../../todos/TODO_003_P0_B_NAVIGATION_CORE/evidence/CORE.md) |
 | ADR | N/A: отдельное решение для guidance пока не требуется |
 
 ## L3 navigation-guidance

@@ -40,40 +40,22 @@ class Route internal constructor(
     val destination: Destination,
 ) {
     val segments: List<Segment> = java.util.List.copyOf(segments)
+
+    override fun equals(other: Any?): Boolean =
+        other is Route &&
+            id == other.id &&
+            segments == other.segments &&
+            totalM == other.totalM &&
+            destination == other.destination
+
+    override fun hashCode(): Int = java.util.Objects.hash(id, segments, totalM, destination)
 }
 
 enum class RouteError {
+    ACTIVE_SESSION,
     EMPTY_ID,
     EMPTY_ROUTE,
     INVALID_MANEUVER,
     INVALID_DISTANCE,
     UNREPRESENTABLE_END,
-}
-
-class SessionEngine {
-    var route: Route? = null
-        private set
-
-    fun selectRoute(
-        id: String,
-        inputs: List<SegmentInput>,
-        destination: Destination,
-    ): RouteError? {
-        if (id.isBlank()) return RouteError.EMPTY_ID
-        if (inputs.isEmpty()) return RouteError.EMPTY_ROUTE
-        val segments = mutableListOf<Segment>()
-        var startM = 0.0
-        for (input in inputs) {
-            val maneuver = Maneuver.entries.find { it.name == input.maneuver }
-                ?: return RouteError.INVALID_MANEUVER
-            val lengthM = input.distanceM ?: return RouteError.INVALID_DISTANCE
-            if (!lengthM.isFinite() || lengthM <= 0.0) return RouteError.INVALID_DISTANCE
-            val endM = startM + lengthM
-            if (!endM.isFinite() || endM <= startM) return RouteError.UNREPRESENTABLE_END
-            segments.add(Segment(startM, maneuver, lengthM))
-            startM = endM
-        }
-        route = Route(id, segments, startM, destination)
-        return null
-    }
 }

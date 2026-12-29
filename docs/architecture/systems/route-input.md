@@ -3,8 +3,8 @@
 ## L2 route-input
 
 - Design: Draft
-- Implementation: Planned
-- Verification: Not tested
+- Implementation: Partial
+- Verification: Partial
 - Scope: DR-1D/P0 — одна цель, ручной маршрут, импорт YANDEX_MAPS v1 и OSM_OSRM v1 и редактирование; OsmAnd GeoJSON позднее; будущий локальный route planner использует общую модель.
 
 ### Purpose and capabilities
@@ -14,6 +14,10 @@
 ### Owner and boundaries
 
 Route authoring/import owner владеет editable draft, profile selection, validation и подготовкой immutable snapshot. Guidance владеет активной сессией, progress и alerts; Android UI лишь взаимодействует с draft. Независимая Python recipe — эксперимент, не реализация production mechanism.
+
+### Implementation scope
+
+В ядре проверяется уже нормализованный маршрут. Импорт и редактор относятся к E. [Route](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/Route.kt), [SessionEngine](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/SessionEngine.kt), [MeasurementUpdate](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/MeasurementUpdate.kt) и [RouteTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/RouteTest.kt). Общие проверки переходов — [SessionTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/SessionTest.kt). События принимает один владелец, снимки выдаются синхронно.
 
 ### Interfaces
 
@@ -30,9 +34,9 @@ Manual target/legs, URL + import provider/version, edit commands → canonical d
 | Role | Reference |
 | --- | --- |
 | Specification | [L3 route-input](#l3-route-input) |
-| Source | None: Android/Kotlin реализация отсутствует |
-| Tests | None: имеются только экспериментальные Python tests отдельной recipe, production tests отсутствуют |
-| Evidence | None: probe не подтверждает pending контракт |
+| Source | [Kotlin Route](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/Route.kt) |
+| Tests | [RouteTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/RouteTest.kt) |
+| Evidence | [Core JVM](../../../todos/TODO_003_P0_B_NAVIGATION_CORE/evidence/CORE.md) |
 | Specification | [Route JSON v1](../contracts/ROUTE_FORMAT.md) |
 | ADR | [ADR-005](../../adr/ADR-005-unified-route-format.md) |
 

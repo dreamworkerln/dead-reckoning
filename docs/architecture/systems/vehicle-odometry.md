@@ -3,8 +3,8 @@
 ## L2 vehicle-odometry
 
 - Design: Draft
-- Implementation: Planned
-- Verification: Not tested
+- Implementation: Partial
+- Verification: Partial
 - Scope: Автомобильная одометрия / OBD-II; предлагаемый механизм, до реализации.
 
 ### Purpose and capabilities
@@ -13,7 +13,11 @@
 
 ### Owner and boundaries
 
-Vehicle input adapter + distance integrator; владеют соответственно соединением и путевым счётчиком. Фактических исходников пока нет.
+Vehicle input adapter + distance integrator; владеют соответственно соединением и путевым счётчиком. В P0-B реализована вычислительная часть.
+
+### Implementation scope
+
+Проверены аналитические профили JVM. Прямой счётчик синтетический, фактические PID и точность автомобиля требуют отдельной проверки. [Odometry](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/Odometry.kt), [SessionEngine](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/SessionEngine.kt), [MeasurementUpdate](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/MeasurementUpdate.kt) и [OdometryTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/OdometryTest.kt). Общие проверки переходов — [SessionTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/SessionTest.kt). События принимает один владелец, снимки выдаются синхронно.
 
 ### Interfaces
 
@@ -30,9 +34,9 @@ Vehicle input adapter + distance integrator; владеют соответств
 | Role | Reference |
 | --- | --- |
 | Specification | [L3 vehicle-odometry](#l3-vehicle-odometry) |
-| Source | None: реализация отсутствует |
-| Tests | None: тесты ещё не созданы |
-| Evidence | None: проверки поведения не проводились |
+| Source | [Kotlin Odometry](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/Odometry.kt) |
+| Tests | [OdometryTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/OdometryTest.kt) |
+| Evidence | [Core JVM](../../../todos/TODO_003_P0_B_NAVIGATION_CORE/evidence/CORE.md) |
 | ADR | [ADR-001](../../adr/ADR-001-odometry-first.md) |
 
 ## L3 vehicle-odometry

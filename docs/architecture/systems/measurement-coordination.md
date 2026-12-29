@@ -3,8 +3,8 @@
 ## L2 measurement-coordination
 
 - Design: Draft
-- Implementation: Planned
-- Verification: Not tested
+- Implementation: Partial
+- Verification: Partial
 - Scope: Координация измерений / event stream; предлагаемый механизм, до реализации.
 
 ### Purpose and capabilities
@@ -13,7 +13,11 @@
 
 ### Owner and boundaries
 
-Measurement coordinator; владеет временным порядком и метаданными потока, не состоянием оценки. Фактических исходников пока нет.
+Measurement coordinator; владеет временным порядком и метаданными потока, не состоянием оценки. В P0-B реализована вычислительная часть.
+
+### Implementation scope
+
+Сериализованный вход содержит идентификатор сессии, sequence и монотонное время в нс. Нормализация аппаратных пакетов выполняется адаптерами. [SessionReducer](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/SessionReducer.kt), [SessionEngine](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/SessionEngine.kt), [MeasurementUpdate](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/MeasurementUpdate.kt) и [FreshnessTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/FreshnessTest.kt). Общие проверки переходов — [SessionTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/SessionTest.kt). События принимает один владелец, снимки выдаются синхронно.
 
 ### Interfaces
 
@@ -31,9 +35,9 @@ Measurement coordinator; владеет временным порядком и �
 | --- | --- |
 | Specification | [L3 measurement-coordination](#l3-measurement-coordination) |
 | Specification | [P0 execution model](../contracts/P0_EXECUTION.md) |
-| Source | None: реализация отсутствует |
-| Tests | None: тесты ещё не созданы |
-| Evidence | None: проверки поведения не проводились |
+| Source | [Kotlin SessionReducer](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/SessionReducer.kt) |
+| Tests | [FreshnessTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/FreshnessTest.kt) |
+| Evidence | [Core JVM](../../../todos/TODO_003_P0_B_NAVIGATION_CORE/evidence/CORE.md) |
 | ADR | [ADR-003](../../adr/ADR-003-portable-core-replay.md) |
 
 ## L3 measurement-coordination
