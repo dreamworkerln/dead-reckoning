@@ -39,7 +39,7 @@ Profile of movement, speed/acceleration/stop/parking, optional route, fault sche
 | Tests | [FaultTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/simulation/FaultTest.kt) |
 | Tests | [ApiTest](../../../host-tools/src/test/kotlin/org/deadreckoning/host/ApiTest.kt) |
 | Tests | [ChannelTest](../../../host-tools/src/test/kotlin/org/deadreckoning/host/ChannelTest.kt) |
-| Evidence | [P0-C](../../../todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/LOCAL.md) |
+| Evidence | [P0-C](../../../todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/ACCEPTANCE.md) |
 | ADR | [ADR-003](../../adr/ADR-003-portable-core-replay.md) |
 
 ### Implementation scope

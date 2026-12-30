@@ -12,7 +12,7 @@ Starter из agent-driven-development dev 43b9544 ранее установле�
 
 [TODO_003 P0-B](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) — ACCEPTED / CLOSED / PASS. Kotlin/JVM: маршрут, измерения, одометрия, корректировка и прогнозы. Проверка на синтетических данных.
 
-[TODO_004 P0-C](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) — ACCEPTED / IMPLEMENTED / PASS. [Локальный Full](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/REVIEW_006_FIX.md) пройден, ожидается ревью.
+[TODO_004 P0-C](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) — ACCEPTED / CLOSED / PASS. [Приёмка](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/ACCEPTANCE.md) на `e07c4f9`, REVIEW_007 GREEN.
 
 [TODO_005 P0-D](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md) — DRAFT / OPEN / NOT_RUN; checkpoint, профили, сжатое хранение, EXACT/COMPARE Replay; зависит от TODO_003/004. Card scope/AC и exact schemas ожидают принятия.
 
@@ -52,6 +52,8 @@ Starter из agent-driven-development dev 43b9544 ранее установле�
 - Python CI tests: 4/4 PASS, bash syntax PASS. Local Full exit 2 (missing wrapper); Gradle tasks NOT_RUN. Hardware and remote CI NOT_RUN / not authorized. No commit/push performed.
 
 ## Next Action
+
+Текущий этап — [TODO_005 P0-D](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md). Согласовать AC-01–09 и форматы восстановления, хранения и Replay.
 
 P0-I: владелец принял [I1 матрицу](docs/requirements/DR-1D.md#матрица-интеграционной-приёмки-i1) и [I2 дорожную методологию](docs/requirements/DR-1D.md#дорожные-испытания-и-критерии-точности-i2). Принят [I3 итоговый gate](docs/requirements/DR-1D.md#итоговая-матрица-доказательств-и-gate-завершения-p0-i3) и [TODO_010 I](todos/TODO_010_P0_I_INTEGRATION_ACCEPTANCE/TODO.md) DRAFT/OPEN/NOT_RUN, A–H hard deps. Декомпозиция A–I согласована; C5/G2 и карточки/параметры отдельно. Владелец поручил коллеге код по принятому P0; начать с завершения A, затем B и остальные пакеты после принятия карточки и выполнения hard deps. См. [решение I3](todos/TODO_001_INITIAL_DESIGN/TODO.md#вопрос-i3-окончательная-матрица-доказательств-и-gate-завершения-p0-решение-владельца).
 
@@ -136,3 +138,7 @@ PR [#1](https://github.com/dreamworkerln/dead-reckoning/pull/1), head 9a6072ec94
 ### 2026-12-30 · P0-C · коррекция REVIEW_006
 
 После RED на 43a2a24 исправлены F001–F003. [Повторные проверки](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/REVIEW_006_FIX.md) выполнены локально. TODO_004 остаётся IMPLEMENTED до повторного независимого ревью и решения владельца.
+
+### 2026-12-30 · Приёмка P0-C
+
+Владелец принял P0-C и разрешил переход к [P0-D](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md). [REVIEW_006](reviews/REVIEW_006_P0_C_SIM_CLI/REVIEW.md) RED → [REVIEW_007](reviews/REVIEW_007_P0_C_RE_REVIEW/REVIEW.md) GREEN по трём исправлениям на e07c4f9. [Подтверждения и границы проверки](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/ACCEPTANCE.md). Зависимости B и C закрыты.

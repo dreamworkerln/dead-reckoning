@@ -7,7 +7,7 @@
   "id": "TODO_004",
   "title": "P0-C: симулятор поездки и Linux CLI/JSONL RPC",
   "design": "ACCEPTED",
-  "execution": "IMPLEMENTED",
+  "execution": "CLOSED",
   "verification": "PASS",
   "created": "2026-12-28",
   "updated": "2026-12-30",
@@ -59,43 +59,43 @@
       "id": "SIM_TRUTH",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/REVIEW_006_FIX.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "SIM_FAULTS",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/REVIEW_006_FIX.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "DETERMINISM",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/REVIEW_006_FIX.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "CLI_RPC",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/REVIEW_006_FIX.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "RESOURCE_BOUNDS",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/REVIEW_006_FIX.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "QUALITY",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/REVIEW_006_FIX.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "LOCAL_FULL",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/REVIEW_006_FIX.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     }
   ]
 }
@@ -148,10 +148,10 @@ CHANGE · PASS. В [SYSTEM_MAP](../../docs/architecture/SYSTEM_MAP.md) trip-simu
 
 Сверены L1, L2/L3 trip-simulator, P0_EXECUTION, границы P0-B и offline host-tools. Используем единственный SessionEngine и нормализованные Observation.Speed, не добавляем второй навигатор. Сценарий не зависит от route. G/H и D вне scope. Контракт v1 фиксируется до кода.
 
-## Результат реализации
+## Result
 
-Первичный прогон AC-01–07 завершён локально. [Итоги Full и границы проверки](evidence/LOCAL.md). Ожидается независимое ревью и решение владельца.
+AC-01–07 выполнены в согласованном объёме. Реализованы генератор SIM, аналитический эталон, виртуальная шкала, Linux CLI и JSONL API. [Первый прогон](evidence/LOCAL.md), [исправления и повторный Full](evidence/REVIEW_006_FIX.md), [точная ревизия, проверки и приёмка](evidence/ACCEPTANCE.md).
 
-## Коррекция после REVIEW_006
+## Приёмка владельца
 
-Владелец разрешил устранение трёх HIGH и повторное независимое ревью. Исправлены F001 (полнота начального интервала), F002 (пауза между поездками), F003 (терминальная ошибка доставки). [Повторная локальная проверка AC-01–07](evidence/REVIEW_006_FIX.md). Ожидается независимое ревью изменённой ревизии и приёмка владельца.
+2026-12-30 · Владелец принял P0-C на `e07c4f9d8cc3fa77935e5743bcbf19aa3f3598b4`, разрешил закрыть TODO_004 и перейти к P0-D. [REVIEW_006](../../reviews/REVIEW_006_P0_C_SIM_CLI/REVIEW.md) RED сохранён. [REVIEW_007](../../reviews/REVIEW_007_P0_C_RE_REVIEW/REVIEW.md) GREEN подтвердил исправление F001–F003. Следующий этап — согласование контрактов TODO_005.
