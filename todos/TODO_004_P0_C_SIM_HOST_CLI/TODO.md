@@ -59,43 +59,43 @@
       "id": "SIM_TRUTH",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/LOCAL.md"
+      "evidence": "evidence/REVIEW_006_FIX.md"
     },
     {
       "id": "SIM_FAULTS",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/LOCAL.md"
+      "evidence": "evidence/REVIEW_006_FIX.md"
     },
     {
       "id": "DETERMINISM",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/LOCAL.md"
+      "evidence": "evidence/REVIEW_006_FIX.md"
     },
     {
       "id": "CLI_RPC",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/LOCAL.md"
+      "evidence": "evidence/REVIEW_006_FIX.md"
     },
     {
       "id": "RESOURCE_BOUNDS",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/LOCAL.md"
+      "evidence": "evidence/REVIEW_006_FIX.md"
     },
     {
       "id": "QUALITY",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/LOCAL.md"
+      "evidence": "evidence/REVIEW_006_FIX.md"
     },
     {
       "id": "LOCAL_FULL",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/LOCAL.md"
+      "evidence": "evidence/REVIEW_006_FIX.md"
     }
   ]
 }
@@ -150,4 +150,8 @@ CHANGE · PASS. В [SYSTEM_MAP](../../docs/architecture/SYSTEM_MAP.md) trip-simu
 
 ## Результат реализации
 
-AC-01–07 выполнены локально. [Итоги Full и границы проверки](evidence/LOCAL.md). Ожидается независимое ревью и решение владельца.
+Первичный прогон AC-01–07 завершён локально. [Итоги Full и границы проверки](evidence/LOCAL.md). Ожидается независимое ревью и решение владельца.
+
+## Коррекция после REVIEW_006
+
+Владелец разрешил устранение трёх HIGH и повторное независимое ревью. Исправлены F001 (полнота начального интервала), F002 (пауза между поездками), F003 (терминальная ошибка доставки). [Повторная локальная проверка AC-01–07](evidence/REVIEW_006_FIX.md). Ожидается независимое ревью изменённой ревизии и приёмка владельца.

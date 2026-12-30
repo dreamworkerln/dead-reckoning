@@ -12,7 +12,7 @@ Starter из agent-driven-development dev 43b9544 ранее установле�
 
 [TODO_003 P0-B](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) — ACCEPTED / CLOSED / PASS. Kotlin/JVM: маршрут, измерения, одометрия, корректировка и прогнозы. Проверка на синтетических данных.
 
-[TODO_004 P0-C](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) — ACCEPTED / IMPLEMENTED / PASS. [Локальный Full](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/LOCAL.md) пройден, ожидается ревью.
+[TODO_004 P0-C](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) — ACCEPTED / IMPLEMENTED / PASS. [Локальный Full](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/REVIEW_006_FIX.md) пройден, ожидается ревью.
 
 [TODO_005 P0-D](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md) — DRAFT / OPEN / NOT_RUN; checkpoint, профили, сжатое хранение, EXACT/COMPARE Replay; зависит от TODO_003/004. Card scope/AC и exact schemas ожидают принятия.
 
@@ -132,3 +132,7 @@ PR [#1](https://github.com/dreamworkerln/dead-reckoning/pull/1), head 9a6072ec94
 ### 2026-12-30 · P0-C · SIM и Linux API
 
 Детерминированный сценарий C5, sim run и JSONL api реализованы. На идеальной поездке принято 1101 измерение, 1100 м, ошибка 0 м. Следующий шаг — независимое ревью TODO_004 и приёмка владельца.
+
+### 2026-12-30 · P0-C · коррекция REVIEW_006
+
+После RED на 43a2a24 исправлены F001–F003. [Повторные проверки](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/REVIEW_006_FIX.md) выполнены локально. TODO_004 остаётся IMPLEMENTED до повторного независимого ревью и решения владельца.
