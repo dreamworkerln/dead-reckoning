@@ -66,6 +66,7 @@ internal class BoundedWriter(
 ) {
     private val queue = ArrayBlockingQueue<ByteArray>(count)
     private val waiting = AtomicInteger()
+    private var overflow = false
 
     @Volatile
     private var failure: IOException? = null
@@ -98,10 +99,19 @@ internal class BoundedWriter(
 
     fun send(text: String) {
         checkWriter()
+        if (overflow) throw IOException("OUTPUT_OVERFLOW")
         val packet = (text + "\n").toByteArray()
-        if (packet.size > MIB + 1 || waiting.addAndGet(packet.size) > byteLimit || !queue.offer(packet)) {
-            throw IOException("OUTPUT_OVERFLOW")
+        if (packet.size > MIB + 1 || packet.size > byteLimit - waiting.get()) failOverflow()
+        waiting.addAndGet(packet.size)
+        if (!queue.offer(packet)) {
+            waiting.addAndGet(-packet.size)
+            failOverflow()
         }
+    }
+
+    private fun failOverflow(): Nothing {
+        overflow = true
+        throw IOException("OUTPUT_OVERFLOW")
     }
 
     fun drain() {
@@ -150,6 +160,7 @@ internal class Channel(
             }
             owner.stop()
         } finally {
+            owner.stop(announce = false)
             writer.drain()
         }
     }

@@ -28,6 +28,7 @@ internal class Protocol(
     val closing get() = host.closing || invalidVersion
 
     fun receive(line: String): String {
+        if (closing) throw IOException("CONNECTION_CLOSED")
         val request = runCatching { JsonInput(line).parse() }.getOrNull()
         val id = request?.get("id") as? Long
         if (request == null || id == null || id !in 1..MAX_ID) return failure(null, "INVALID_REQUEST")
@@ -50,6 +51,8 @@ internal class Protocol(
             val result = host.execute(name, request.getValue("args").fields())
             ready = true
             json(mapOf("v" to 1, "type" to "response", "id" to id, "ok" to true, "result" to result))
+        } catch (transport: EventWriteFailure) {
+            throw transport
         } catch (problem: ProtocolFailure) {
             failure(id, problem.code)
         } catch (_: IllegalStateException) {

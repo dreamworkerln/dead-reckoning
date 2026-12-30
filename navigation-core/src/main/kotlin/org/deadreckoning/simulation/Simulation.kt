@@ -17,6 +17,7 @@ data class Frame(
 
 data class Comparison(
     val truthM: Double,
+    val firstObservedNs: Long?,
     val cutoffNs: Long?,
     val cutoffTruthM: Double?,
     val tailM: Double?,
@@ -38,6 +39,9 @@ class Simulation(
         private set
     var rejected = 0L
         private set
+    var firstObservedNs: Long? = null
+        private set
+    val complete get() = firstObservedNs == 0L && snapshot.path.complete
     var cutoffNs: Long? = null
         private set
     var snapshot = Snapshot(sessionId, route, scenario.timing)
@@ -61,6 +65,7 @@ class Simulation(
         clock.synchronize(snapshot.path)
         if (command is Command.Measure) {
             if (result.error == null) {
+                if (accepted == 0L) firstObservedNs = command.observation.observedNs
                 cutoffNs = command.observation.observedNs
                 accepted++
             } else {
@@ -107,10 +112,11 @@ class Simulation(
         val reference = cutoffNs?.let { truth.distanceAt(it / MS_NS) }
         return Comparison(
             truth.totalM,
+            firstObservedNs,
             cutoffNs,
             reference,
             reference?.let { truth.totalM - it },
-            reference?.takeIf { snapshot.path.complete }?.let { snapshot.path.physicalM - it },
+            reference?.takeIf { complete }?.let { snapshot.path.physicalM - it },
         )
     }
 }

@@ -6,9 +6,14 @@ import org.deadreckoning.simulation.RunState
 import org.deadreckoning.simulation.Scenario
 import org.deadreckoning.simulation.Simulation
 import org.deadreckoning.simulation.Stage
+import java.io.IOException
 import java.nio.file.Path
 
 private const val NS_PER_MS = 1_000_000L
+
+internal class EventWriteFailure(
+    cause: IOException,
+) : IOException(cause.message, cause)
 
 internal class SimulationHost(
     private val emit: (String) -> Unit,
@@ -66,7 +71,7 @@ internal class SimulationHost(
         val rate = if ("rate" in args) args.rate() else 1.0
         val run = Simulation(profile, plan, "sim-" + (++sessionNumber))
         simulation = run
-        pacing.reset(rate)
+        pacing.newSession(rate)
         event("session.started")
         publish(run.start)
         event("sim.state", status())
@@ -128,10 +133,11 @@ internal class SimulationHost(
         event("sim.state", mapOf("simState" to run.state))
     }
 
-    fun stop() {
+    fun stop(announce: Boolean = true) {
+        if (!announce) closing = true
         val run = active ?: return
         run.stop()
-        event("session.ended", status())
+        if (announce) event("session.ended", status())
     }
 
     fun waitNs(): Long {
@@ -162,7 +168,7 @@ internal class SimulationHost(
         data: Fields = emptyMap(),
     ) {
         val run = checkNotNull(simulation)
-        emit(
+        val line =
             json(
                 mapOf(
                     "v" to 1,
@@ -173,8 +179,13 @@ internal class SimulationHost(
                     "logicalTimeNs" to run.nowNs.toString(),
                     "payload" to data,
                 ),
-            ),
-        )
+            )
+        try {
+            emit(line)
+        } catch (problem: IOException) {
+            stop(announce = false)
+            throw EventWriteFailure(problem)
+        }
     }
 
     fun status(): Fields =

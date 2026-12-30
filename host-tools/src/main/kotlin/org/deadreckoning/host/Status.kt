@@ -34,7 +34,7 @@ internal fun quality(sim: Simulation): Fields =
     mapOf(
         "connected" to sim.connected,
         "freshness" to sim.snapshot.path.freshness,
-        "complete" to sim.snapshot.path.complete,
+        "complete" to sim.complete,
         "guidance" to sim.snapshot.progress.quality,
     )
 
@@ -63,6 +63,7 @@ internal fun details(sim: Simulation): Fields {
         "cancelled" to sim.cancelled,
         "physicalM" to state.path.physicalM,
         "truthM" to comparison.truthM,
+        "firstObservedNs" to comparison.firstObservedNs?.toString(),
         "cutoffNs" to comparison.cutoffNs?.toString(),
         "cutoffTruthM" to comparison.cutoffTruthM,
         "tailM" to comparison.tailM,
@@ -79,6 +80,11 @@ internal class Pacing(
     private var startNs = clock()
     private var consumedNs = 0L
     private var pausedAt: Long? = null
+
+    fun newSession(value: Double?) {
+        pausedAt = null
+        reset(value)
+    }
 
     fun reset(value: Double?) {
         rate = value

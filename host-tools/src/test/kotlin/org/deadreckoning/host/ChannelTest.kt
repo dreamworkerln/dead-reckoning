@@ -107,6 +107,27 @@ class ChannelTest {
     }
 
     @Test
+    fun pacingRestartsWithoutLosingActivePause() {
+        var clock = 0L
+        val pace = Pacing { clock }
+        pace.newSession(1.0)
+        pace.freeze()
+        clock = 100L
+        pace.reset(2.0)
+        clock = 300L
+        assertEquals(50L, pace.waitNs(100))
+        pace.consumed(100)
+        pace.reset(2.0)
+        clock = 500L
+        pace.resume()
+        assertEquals(50L, pace.waitNs(100))
+        pace.freeze()
+        pace.newSession(1000.0)
+        clock += 100
+        assertEquals(0L, pace.waitNs(100_000))
+    }
+
+    @Test
     fun pacingDoesNotCatchUpAfterPause() {
         var clock = 0L
         val pace = Pacing { clock }

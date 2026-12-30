@@ -59,6 +59,22 @@ class ApiTest {
     }
 
     @Test
+    fun summaryMarksMissingFirstSecond() {
+        val files = Fileset(dir)
+        val drop = """"faults":[{"type":"DROP","fromMs":0,"toMs":1000}]"""
+        files.scenario.writeText(scenarioJson.trimEnd().replace("1050", "2000").dropLast(1) + "," + drop + "}")
+        val out = ByteArrayOutputStream()
+        assertEquals(0, runCli(files.options + listOf("--rate", "max"), System.`in`, out))
+        val summary = JsonInput(out.toString()).parse()
+        assertEquals("1000000000", summary["firstObservedNs"])
+        assertEquals("2000000000", summary["cutoffNs"])
+        assertEquals(10.0, summary.number("physicalM"))
+        assertEquals(20.0, summary.number("cutoffTruthM"))
+        assertEquals(false, summary.getValue("quality").fields()["complete"])
+        assertEquals(null, summary.getValue("errorM"))
+    }
+
+    @Test
     fun cliAndMachineOutput() {
         val files = Fileset(dir)
         val out = ByteArrayOutputStream()

@@ -67,6 +67,9 @@ class FaultTest {
         val received = frames.filter { it.tick.stage == Stage.DELIVERY }
         assertEquals(listOf(1L, 0L), received.take(2).map { it.tick.index })
         assertEquals(Reject.ORDER, received[1].response?.error)
+        assertEquals(200_000_000L, trip.comparison().firstObservedNs)
+        assertFalse(trip.complete)
+        assertNull(trip.comparison().errorM)
         assertEquals(1L, trip.rejected)
         assertEquals(8.0, trip.snapshot.path.rawM)
         val tie = Simulation(constant(2000, Sampling(1000)), route, "t")
@@ -78,6 +81,8 @@ class FaultTest {
     fun noUsableObservation() {
         val trip = Simulation(constant(sampling = Sampling(200, 1000)), route, "r")
         trip.drain()
+        assertNull(trip.comparison().firstObservedNs)
+        assertFalse(trip.complete)
         assertNull(trip.comparison().cutoffNs)
         assertNull(trip.comparison().errorM)
         assertEquals(6L, trip.rejected)
@@ -86,6 +91,30 @@ class FaultTest {
         pending.step()
         pending.stop()
         assertEquals(1L, pending.cancelled)
+    }
+
+    @Test
+    fun lostPrefixIsNotSpeedBias() {
+        val lost = Fault(FaultType.DROP, 0, 1000)
+        val trip = Simulation(constant(2000, faults = listOf(lost)), route, "p")
+        trip.drain()
+        val comparison = trip.comparison()
+        assertEquals(1_000_000_000L, comparison.firstObservedNs)
+        assertEquals(20.0, comparison.cutoffTruthM)
+        assertEquals(10.0, trip.snapshot.path.physicalM)
+        assertEquals(0.0, comparison.tailM)
+        assertFalse(trip.complete)
+        assertNull(comparison.errorM)
+    }
+
+    @Test
+    fun deliveryTimeDoesNotDefineCoverage() {
+        val trip = Simulation(constant(sampling = Sampling(200, 300)), route, "late")
+        trip.drain()
+        assertTrue(trip.complete)
+        assertEquals(0L, trip.comparison().firstObservedNs)
+        assertEquals(0.0, trip.comparison().errorM)
+        assertEquals(0.5, trip.comparison().tailM)
     }
 
     @Test
