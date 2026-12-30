@@ -80,10 +80,10 @@ class FreshnessTest {
         val lost = trip.send(2 * SECOND, Command.Disconnect).snapshot
         assertFalse(lost.path.connected)
         assertNull(lost.path.ageNs(lost.nowNs))
-        trip.speed(3 * SECOND, 10.0)
+        trip.speed(3 * SECOND, 10.0, epoch = 1)
         trip.send(3 * SECOND, Command.TimebaseBreak)
-        trip.speed(4 * SECOND, 10.0)
-        trip.speed(5 * SECOND, 10.0)
+        trip.speed(4 * SECOND, 10.0, epoch = 2)
+        trip.speed(5 * SECOND, 10.0, epoch = 2)
         assertEquals(30.0, trip.state.path.rawM)
         trip.send(5 * SECOND, Command.Reanchor(100.0))
         assertEquals(Guidance.TRACKING, trip.state.progress.quality)

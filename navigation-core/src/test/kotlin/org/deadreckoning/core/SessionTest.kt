@@ -72,7 +72,7 @@ class SessionTest {
         trip.send(SECOND, Command.Disconnect)
         trip.send(SECOND, Command.Reanchor(1000.0))
         assertEquals(Guidance.UNCERTAIN, trip.state.progress.quality)
-        trip.speed(2 * SECOND, 10.0)
+        trip.speed(2 * SECOND, 10.0, epoch = 1)
         assertEquals(Guidance.TRACKING, trip.state.progress.quality)
         assertEquals(1000.0, trip.state.progress.positionM)
         trip.send(2 * SECOND, Command.OffRoute)

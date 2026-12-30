@@ -47,6 +47,7 @@ sealed interface Observation {
 }
 
 data class PathState(
+    val referenceValid: Boolean = true,
     val rawM: Double = 0.0,
     val physicalM: Double = 0.0,
     val factor: Double = 1.0,
@@ -80,7 +81,7 @@ data class PathState(
 
     fun calibrate(referenceM: Double): PathState? {
         val ratio = referenceM / rawM
-        if (!complete || rawM <= 0) return null
+        if (!referenceValid || !complete || rawM <= 0) return null
         return if (ratio.isFinite() && ratio > 0) copy(factor = ratio) else null
     }
 }

@@ -43,6 +43,7 @@ data class Snapshot(
     val timing: Timing,
     val sequence: Long = -1,
     val nowNs: Long = 0,
+    val lifetime: MeasurementLifetime = MeasurementLifetime(),
     val phase: Phase = Phase.READY,
     val path: PathState = PathState(),
     val progress: Progress = Progress(),
@@ -86,7 +87,8 @@ class SessionEngine {
         ): SessionEngine {
             val engine = SessionEngine()
             engine.route = checkpoint.route
-            engine.current = if (continuous || checkpoint.phase != Phase.ACTIVE) checkpoint else checkpoint.lost(false)
+            engine.current =
+                if (continuous || checkpoint.phase != Phase.ACTIVE) checkpoint else checkpoint.breakSource(false)
             return engine
         }
     }

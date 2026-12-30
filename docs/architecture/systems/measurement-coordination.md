@@ -53,3 +53,7 @@ Measurement coordinator; владеет временным порядком и �
 ### Проверка
 
 Fake clock, асинхронные потоки с разной частотой, reorder/duplicate/reset, задержка OBD, backpressure и остановка; сравнение результатов для одного потока в live-like и replay режиме. Пределы очередей, частоты и политика потерь пока TBD.
+
+### Граница отсчётов P0-B
+
+[MeasurementLifetime](../../../navigation-core/src/main/kotlin/org/deadreckoning/core/MeasurementLifetime.kt) фиксирует нижнюю границу observedNs включительно по Start и явным разрывам. Для каждого стабильного source адаптер нормализует время в шкалу сессии и увеличивает epoch после разрыва. В пределах одной отметки времени порядок задаёт sequence. После break прежняя эпоха недействительна даже при пустой базе. Поколение таймера относится только к принятому отсчёту. Обычный таймер gap не свидетельствует о смене epoch. [Граничные проверки](../../../navigation-core/src/test/kotlin/org/deadreckoning/core/LifetimeTest.kt).

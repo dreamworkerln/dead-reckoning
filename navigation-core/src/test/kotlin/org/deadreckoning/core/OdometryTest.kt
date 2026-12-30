@@ -38,7 +38,8 @@ internal class Trip(
     fun speed(
         time: Long,
         value: Double,
-    ) = send(time, Command.Measure(Observation.Speed(time, value, "speed", 0)))
+        epoch: Long = 0,
+    ) = send(time, Command.Measure(Observation.Speed(time, value, "speed", epoch)))
 }
 
 class OdometryTest {

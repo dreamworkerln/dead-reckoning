@@ -25,8 +25,12 @@ internal fun Snapshot.process(input: Input): Response {
         input.sessionId != sessionId -> Response(this, Reject.SESSION)
         input.sequence <= sequence || input.nowNs < nowNs -> Response(this, Reject.ORDER)
         command == Command.Start && phase == Phase.READY ->
-            copy(phase = Phase.ACTIVE, sequence = input.sequence, nowNs = input.nowNs)
-                .guided(GuidancePlan(sessionId, route).initial(progress, true))
+            copy(
+                phase = Phase.ACTIVE,
+                sequence = input.sequence,
+                nowNs = input.nowNs,
+                lifetime = MeasurementLifetime(input.nowNs),
+            ).guided(GuidancePlan(sessionId, route).initial(progress, true))
         command is Command.Timer && (phase == Phase.ENDED || command.generation != path.generation) -> Response(this)
         phase != Phase.ACTIVE -> Response(this, Reject.INACTIVE)
         else -> handle(input, command)
@@ -46,9 +50,15 @@ private fun Snapshot.applyCommand(command: Command): Response =
     when (command) {
         Command.Start -> Response(this, Reject.INACTIVE)
         Command.Stop -> Response(copy(phase = Phase.ENDED))
-        Command.Disconnect -> Response(lost(false))
-        Command.TimebaseBreak -> Response(lost(path.connected))
-        Command.OffRoute -> Response(copy(progress = progress.copy(quality = Guidance.UNCERTAIN, markNs = null)))
+        Command.Disconnect -> Response(breakSource(false))
+        Command.TimebaseBreak -> Response(breakSource(path.connected))
+        Command.OffRoute ->
+            Response(
+                copy(
+                    path = path.copy(referenceValid = false),
+                    progress = progress.copy(quality = Guidance.UNCERTAIN, markNs = null),
+                ),
+            )
         is Command.Timer -> Response(this)
         is Command.Measure -> measure(command.observation)
         is Command.Calibrate -> {
@@ -59,7 +69,9 @@ private fun Snapshot.applyCommand(command: Command): Response =
             if (command.positionM !in 0.0..route.totalM) {
                 Response(this, Reject.VALUE)
             } else {
-                guided(GuidancePlan(sessionId, route).correct(progress, command.positionM, nowNs, path))
+                val step = GuidancePlan(sessionId, route).correct(progress, command.positionM, nowNs, path)
+                val eligible = path.referenceValid && command.positionM == progress.positionM
+                copy(path = path.copy(referenceValid = eligible)).guided(step)
             }
         }
     }

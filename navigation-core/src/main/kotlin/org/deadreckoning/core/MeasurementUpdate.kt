@@ -2,8 +2,9 @@ package org.deadreckoning.core
 
 internal fun Snapshot.measure(sample: Observation): Response {
     val last = path.baseline
-    val error = sample.validate(nowNs, timing, last)
+    val error = sample.validate(nowNs, timing, last) ?: lifetime.validate(sample)
     if (error != null) return Response(this, error)
+    val candidate = copy(lifetime = lifetime.accepted(sample))
     val fresh =
         path.copy(
             baseline = sample,
@@ -11,12 +12,20 @@ internal fun Snapshot.measure(sample: Observation): Response {
             freshness = Freshness.FRESH,
             generation = path.generation + 1,
         )
-    return when {
+    val result = candidate.updatePath(sample, last, fresh)
+    return if (result.error == null) result else Response(this, result.error)
+}
+
+private fun Snapshot.updatePath(
+    sample: Observation,
+    last: Observation?,
+    fresh: PathState,
+): Response =
+    when {
         last == null -> Response(copy(path = fresh, progress = resumeAnchor(sample)))
         !sample.continues(last) -> Response(lost(true).copy(path = fresh.copy(complete = false)))
         else -> integrate(Interval(last, sample), fresh)
     }
-}
 
 private fun Snapshot.resumeAnchor(sample: Observation): Progress {
     val mark = progress.markNs ?: return progress
