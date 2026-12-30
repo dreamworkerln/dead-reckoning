@@ -7,8 +7,8 @@
   "id": "TODO_004",
   "title": "P0-C: симулятор поездки и Linux CLI/JSONL RPC",
   "design": "ACCEPTED",
-  "execution": "IN_PROGRESS",
-  "verification": "NOT_RUN",
+  "execution": "IMPLEMENTED",
+  "verification": "PASS",
   "created": "2026-12-28",
   "updated": "2026-12-30",
   "architecture_coverage": {
@@ -35,7 +35,7 @@
         "action": "REUSE"
       }
     ],
-    "result": "NOT_RUN",
+    "result": "PASS",
     "assessment": "#architecture-coverage"
   },
   "milestone": "DR-1D/P0",
@@ -58,37 +58,44 @@
     {
       "id": "SIM_TRUTH",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/LOCAL.md"
     },
     {
       "id": "SIM_FAULTS",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/LOCAL.md"
     },
     {
       "id": "DETERMINISM",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/LOCAL.md"
     },
     {
       "id": "CLI_RPC",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/LOCAL.md"
     },
     {
       "id": "RESOURCE_BOUNDS",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/LOCAL.md"
     },
     {
       "id": "QUALITY",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/LOCAL.md"
     },
     {
       "id": "LOCAL_FULL",
       "required": true,
-      "result": "NOT_RUN"
+      "result": "PASS",
+      "evidence": "evidence/LOCAL.md"
     }
   ]
 }
@@ -112,7 +119,7 @@
 
 ## Acceptance Criteria
 
-Канонические D1-S01–03/C01–02 из [DR-1D](../../docs/requirements/DR-1D.md) и L3 определяют требования; software C не заменяет hardware/Android gates. Предлагаемые группы критериев:
+Канонические D1-S01–03/C01–02 из [DR-1D](../../docs/requirements/DR-1D.md) и L3 определяют требования; software C не заменяет hardware/Android gates. Принятые группы критериев:
 
 - AC-01 (SIM_TRUTH): валидируемый versioned JSON scenario, сетка sampling независимо от ключевых точек. Aligned эталонная поездка 220 с, 200 ms, 1101 запланированных samples включая начало/конец, truth=1100 м. В идеальном профиле core measured path совпадает с аналитическим ground truth в пределах 0,001 м; стоянки не меняют путь/не повторяют alerts. Отдельно misaligned corners и конец вне сетки, не выдавать сравнение на разных cutoffs за ошибку измерителя. Route 400/400/300, terminal и overshoot отдельными fixtures. D1-S01/S03.
 - AC-02 (SIM_FAULTS): все восемь факторов независимо проверяемы и управляемы; truth неизменен при изменении sampling/latency/jitter/quantization/scale/faults. Проверить deterministic seed, quantum ties, speedScale и timing delivery vs observation, reorder и monotonic accepted sequence. DROP не равен zero/disconnect, silent short dropout vs confirmed gap, disconnect/reconnect, half-open windows, overlapping rules и cancel старых deliveries. Приём/quality согласно B, no fake recovery. D1-S01–03/Q.
@@ -131,7 +138,7 @@
 
 ## Architecture Coverage
 
-Draft assessment CHANGE: реализуются уже зарегистрированный trip-simulator и host boundary общего execution model, B mechanisms reuse без копирования. L1/L2/L3 доступны из Scope; L4 C отсутствует (инфраструктурные smoke, не feature). При реализации обновлять source/tests/evidence links и проверять оба направления L1–L4 для затронутого scope. NOT_RUN, проверка структуры не доказывает архитектурную полноту.
+CHANGE · PASS. В [SYSTEM_MAP](../../docs/architecture/SYSTEM_MAP.md) trip-simulator отмечен Partial. В L2/L3 есть ссылки на Simulation, Timeline, CLI, RPC, тесты и [проверки](evidence/LOCAL.md). Источник строит наблюдения и управляет временем. Ядро B через Snapshot.process сохраняет правила измерений, одометрии и guidance. Вход route проверяется SessionEngine при выборе. Эталон используется только для сравнения. Проверены ссылки от критериев к реализации и обратно от тестов к контракту C5.
 
 ## Решение владельца
 
@@ -140,3 +147,7 @@ Draft assessment CHANGE: реализуются уже зарегистриро�
 ## Consistency Gate
 
 Сверены L1, L2/L3 trip-simulator, P0_EXECUTION, границы P0-B и offline host-tools. Используем единственный SessionEngine и нормализованные Observation.Speed, не добавляем второй навигатор. Сценарий не зависит от route. G/H и D вне scope. Контракт v1 фиксируется до кода.
+
+## Результат реализации
+
+AC-01–07 выполнены локально. [Итоги Full и границы проверки](evidence/LOCAL.md). Ожидается независимое ревью и решение владельца.
