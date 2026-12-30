@@ -21,7 +21,7 @@
 | navigation-guidance | Путевой счётчик / guidance / события манёвра | Guidance state machine; владеет целями, остатком пути и однократными alert events | Partial | [L2 navigation-guidance](systems/navigation-guidance.md#l2-navigation-guidance) |
 | android-runtime | Android runtime / UI / Bluetooth and sensor adapters | Android service / UI boundary; владеет permissions, lifecycle, I/O adapters и выдачей уведомлений | Planned | [L2 android-runtime](systems/android-runtime.md#l2-android-runtime) |
 | route-input | Route authoring / versioned import providers / editor | Route input owner; владеет черновиком, проверкой и преобразованием в подтверждённый план, не progress сессии | Partial | [L2 route-input](systems/route-input.md#l2-route-input) |
-| trip-simulator | Synthetic trip simulation / virtual car | Simulator owner; владеет виртуальным временем, ground truth и генерацией наблюдений, не состоянием навигации | Planned | [L2 trip-simulator](systems/trip-simulator.md#l2-trip-simulator) |
+| trip-simulator | Synthetic trip simulation / virtual car | Simulator owner; владеет виртуальным временем, ground truth и генерацией наблюдений, не состоянием навигации | Partial | [L2 trip-simulator](systems/trip-simulator.md#l2-trip-simulator) |
 | route-planning | Offline OSM map route planning | Route planner вычисляет путь по графу; Android UI отображает карту и выбирает точки; route-input подтверждает черновик | Planned | [L2 route-planning](systems/route-planning.md#l2-route-planning) |
 
 ## Navigation

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "ideal-1100",
+  "seed": "12345",
+  "speedProfile": [
+    {
+      "timeMs": 0,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 10000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 40000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 50000,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 80000,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 90000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 150000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 160000,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 220000,
+      "speedMps": 0
+    }
+  ],
+  "sampling": {
+    "periodMs": 200
+  },
+  "faults": []
+}

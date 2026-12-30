@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "demo",
+  "source": {
+    "provider": "MANUAL"
+  },
+  "start": {},
+  "destination": {
+    "maneuver": {
+      "type": "ARRIVE"
+    }
+  },
+  "segments": [
+    {
+      "maneuver": {
+        "type": "DEPART"
+      },
+      "distanceM": 400
+    },
+    {
+      "maneuver": {
+        "type": "LEFT"
+      },
+      "distanceM": 400
+    },
+    {
+      "maneuver": {
+        "type": "RIGHT"
+      },
+      "distanceM": 300
+    }
+  ]
+}

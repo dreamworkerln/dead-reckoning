@@ -2,9 +2,9 @@
 
 ## L2 trip-simulator
 
-- Design: Draft
-- Implementation: Planned
-- Verification: Not tested
+- Design: Accepted
+- Implementation: Partial
+- Verification: Partial
 - Scope: согласованный DR-1D/P0 для Linux/JVM и Android; 2D, карта, IMU/GNSS позднее.
 
 ### Purpose and capabilities
@@ -31,14 +31,24 @@ Profile of movement, speed/acceleration/stop/parking, optional route, fault sche
 | --- | --- |
 | Specification | [L3 trip-simulator](#l3-trip-simulator) |
 | Specification | [P0 execution model](../contracts/P0_EXECUTION.md) |
-| Source | None: реализация отсутствует |
-| Tests | None: тесты ещё не созданы |
-| Evidence | None: проверки поведения не проводились |
+| Source | [Simulation](../../../navigation-core/src/main/kotlin/org/deadreckoning/simulation/Simulation.kt) |
+| Source | [Timeline](../../../navigation-core/src/main/kotlin/org/deadreckoning/simulation/Timeline.kt) |
+| Source | [CLI](../../../host-tools/src/main/kotlin/org/deadreckoning/host/Main.kt) |
+| Source | [RPC](../../../host-tools/src/main/kotlin/org/deadreckoning/host/Protocol.kt) |
+| Tests | [SimulationTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/simulation/SimulationTest.kt) |
+| Tests | [FaultTest](../../../navigation-core/src/test/kotlin/org/deadreckoning/simulation/FaultTest.kt) |
+| Tests | [ApiTest](../../../host-tools/src/test/kotlin/org/deadreckoning/host/ApiTest.kt) |
+| Tests | [ChannelTest](../../../host-tools/src/test/kotlin/org/deadreckoning/host/ChannelTest.kt) |
+| Evidence | [P0-C](../../../todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/LOCAL.md) |
 | ADR | [ADR-003](../../adr/ADR-003-portable-core-replay.md) |
+
+### Implementation scope
+
+JVM P0-C. Профиль и генератор работают в navigation-core, один владелец host-tools передаёт команды SessionEngine. Примеры запуска и входные файлы доступны в [host-tools](../../../host-tools/README.md). Android SIM и проверка на автомобиле остаются отдельными этапами.
 
 ## L3 trip-simulator
 
-Scope P0 согласован владельцем 2026-12-27; технический дизайн и API ещё Draft.
+Scope P0 согласован владельцем 2026-12-27; C5 принят 2026-12-30 для P0-C.
 
 ### Сценарий 1D
 
@@ -50,7 +60,7 @@ Linux/JVM — headless simulation/тест в отдельном `host-tools`; A
 
 ### Формат сценария P0 (проект вопроса №9)
 
-2026-12-27 владелец согласовал общий версионированный JSON сценарий, одинаковый для Linux/Android, с детерминированным потоком; конкретные поля остаются Draft. Версионированный JSON вместо ручного создания длинного потока измерений. Поля-кандидаты: `schemaVersion`, ID, ссылка на неизменяемый route snapshot (если нужен), seed, `speedProfile` (упорядоченные ключевые точки timeS/speedMps с линейной интерполяцией; явные интервалы постоянной скорости и нуля), период опроса/квантизация, параметры delay/jitter и расписание faults (например disconnect/reconnect, drop). Не путать виртуальную скорость машины со скоростью выполнения сценария. Ground truth — аналитический интеграл заданного профиля, независимо от дискретных/задержанных/пропущенных observations; не передавать эталон ядру. При одинаковых scenario/seed/generator version/config получается одинаковый поток, изменение wall-clock playback multiplier не меняет исходные отметки времени. Неверные версии, отрицательные скорости для P0, неупорядоченные ключевые точки, невозможные интервалы/параметры отклонять до старта. Физические параметры реального автомобиля не выдумывать. Сценарий/результат маркировать SYNTHETIC; replay импортирует записанные inputs, не генерирует их повторно. [API](../contracts/P0_EXECUTION.md#jsonl-api-p0-проект-вопроса-9).
+См. [сценарий v1](#сценарий-sim-v1-принято-2026-12-30). Не путать виртуальную скорость машины со скоростью выполнения сценария. Ground truth — аналитический интеграл заданного профиля, независимо от дискретных/задержанных/пропущенных observations; не передавать эталон ядру. При одинаковых scenario/seed/generator version/config получается одинаковый поток, изменение wall-clock playback multiplier не меняет исходные отметки времени. Неверные версии, отрицательные скорости для P0, неупорядоченные ключевые точки, невозможные интервалы/параметры отклонять до старта. Физические параметры реального автомобиля не выдумывать. Сценарий/результат маркировать SYNTHETIC; replay импортирует записанные inputs, не генерирует их повторно. [API](../contracts/P0_EXECUTION.md#jsonl-api-p0-проект-вопроса-9).
 
 ### Граница P0-C (решение владельца 2026-12-28)
 
@@ -58,8 +68,56 @@ P0-C реализует воспроизводимый сценарный реж
 
 ### Виртуальный OBD и модель отказов P0-C (scope согласован 2026-12-28)
 
-Владелец принял восемь управляемых факторов: polling interval, latency, jitter, quantization, scale error, DROP, disconnect, reconnect. Случайные возмущения воспроизводимы по seed, версии генератора и параметрам. Моделируется нормализованный источник измерений, не протокол ELM327 и не точная работа ECU. Ground truth от профиля движения не зависит от перечисленных факторов. В silent DROP измерения отсутствуют, явный disconnect/reconnect — события источника, не нулевая скорость; delay сохраняет исходное время наблюдения и меняет время доставки. Ядро применяет уже согласованную [семантику freshness/gap](vehicle-odometry.md#свежесть-и-разрыв-p0-b). Точный JSON, PRNG, порядок доставки, fault windows и лимиты остаются проектом для детализации в [TODO_001](../../../todos/TODO_001_INITIAL_DESIGN/TODO.md#вопрос-c2-виртуальный-источник-obd-и-модель-отказов-proposal).
+Владелец принял восемь управляемых факторов: polling interval, latency, jitter, quantization, scale error, DROP, disconnect, reconnect. Случайные возмущения воспроизводимы по seed, версии генератора и параметрам. Моделируется нормализованный источник измерений, не протокол ELM327 и не точная работа ECU. Ground truth от профиля движения не зависит от перечисленных факторов. В silent DROP измерения отсутствуют, явный disconnect/reconnect — события источника, не нулевая скорость; delay сохраняет исходное время наблюдения и меняет время доставки. Ядро применяет уже согласованную [семантику freshness/gap](vehicle-odometry.md#свежесть-и-разрыв-p0-b). Формат, PRNG и лимиты определены в C5 ниже.
 
 ### Проверка
 
 Постоянная скорость, разгон, торможение, короткая остановка, длительная стоянка, ускоренное время, пауза, fault injection, переходы через пороги/границы манёвров, сравнение ground truth и расчёта. Повтор одного сценария даёт стабильный поток и вывод при одинаковой конфигурации и логическом времени; проверка Android UI/test mode отдельно от численного ядра. Не использовать результаты simulator для закрытия физических OBD gates.
+
+### Сценарий SIM v1 · принято 2026-12-30
+
+: окончательный формат сценария v1 (proposal)
+
+Один локальный UTF-8 JSON object, `schemaVersion: 1`, `id`, `seed` (decimal nonnegative Long string, default "0"), `speedProfile` (timeMs, speedMps; инварианты C1), `sampling` и optional `faults` (default empty). Route snapshot выбирается отдельно, scenario генератор не зависит от навигационной модели. Пример файла (сценарий 1100 м с controlled faults):
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "urban-trip-001",
+  "seed": "12345",
+  "speedProfile": [
+    {"timeMs": 0, "speedMps": 0},
+    {"timeMs": 10000, "speedMps": 10},
+    {"timeMs": 40000, "speedMps": 10},
+    {"timeMs": 50000, "speedMps": 0},
+    {"timeMs": 80000, "speedMps": 0},
+    {"timeMs": 90000, "speedMps": 10},
+    {"timeMs": 150000, "speedMps": 10},
+    {"timeMs": 160000, "speedMps": 0},
+    {"timeMs": 220000, "speedMps": 0}
+  ],
+  "sampling": {
+    "periodMs": 200,
+    "latencyMs": 80,
+    "jitterMs": 20,
+    "quantizationStepMps": 0.2777777777777778,
+    "speedScale": 1.01
+  },
+  "faults": [
+    {"type": "DROP", "fromMs": 20000, "toMs": 21200},
+    {"type": "DISCONNECT", "fromMs": 120000, "toMs": 125000},
+    {"type": "DELAY", "fromMs": 130000, "toMs": 131000, "extraDelayMs": 500}
+  ]
+}
+```
+
+**Sampling:** periodMs required; defaults latencyMs=0, jitterMs=0, speedScale=1, omitted quantizationStepMps = disabled. Values finite; speedScale positive, quantization step if present positive, `0 <= jitterMs <= latencyMs`; latency/jitter and faults ms integral. On regular grid compute true speed from profile, then multiply by scale, then quantize to nearest multiple (ties for nonnegative speed round toward higher multiple; this is synthetic rule, not claim about ECU). One deterministic jitter integer draw `[-jitterMs,+jitterMs]` for each scheduled sample index even if later dropped/disconnected; generatorVersion 1 uses SplitMix64, upper 63 bits, rejection of the incomplete upper bucket before modulo (2*jitterMs + 1), then subtract jitterMs. No wall-clock randomness. Observation t and delivery t + latency + jitter + extraDelay. Jitter not changing measurement grid. Core independently applies its own calibration/quality profile; scenario's speedScale deliberately differs from core k. Unknown/infinite numbers rejected; no fake observation produced on loss. Optional noise/bias or live PID behavior beyond this scope.
+
+**Faults:** all windows `[fromMs,toMs)` inside [0,duration] with from<to. Scheduled observation at to is not suppressed by that fault. DROP silent, DISCONNECT interval emits disconnect at from and reconnect at to, cancels pending deliveries from old generation, prevents sampling inside window. Adjacent disconnect windows coalesce, overlap same type reject; across types precedence DISCONNECT > DROP > DELAY. DELAY adds nonnegative extraDelayMs selected by sample timestamp, may cause out-of-order deliveries. Stable order at equal times: source transitions first; scheduled acquisition; then delivery by (delivery time, generation/sample index), core timer events in predetermined chronological order (scenario deterministic, not grouping LIVE events). Exact tied timer/sample acceptance order is part of deterministic fixture; verify both sequences separately in B. Delayed events never roll back core history. Explicit invalid/duplicate/timebase reset and late packets after disconnect in separate deterministic unit fixtures, not extra default faults.
+
+**Completion:** last profile point gives duration; acquire at regular grid 0, T, ... <= duration (so `floor(duration/T)+1` samples before faults, 220s at 200ms → 1101). No synthetic sample on nonaligned end or at profile breakpoints. Drain pending deliveries only to latest scheduled delivery within maxDelay (bounded); do not add post-duration movement; FINISHED separates scenario completion from trip goal and compare truth at corresponding measurement/coverage cutoff. Mark unknown interval/remaining tail explicitly.
+
+**Resource bounds:** scenario JSON file <=4 MiB (C4), duration <=72 h, periodMs integer 1..60000, <=2 000 000 scheduled samples (including t=0), <=10000 speed keypoints and <=10000 fault windows, max combined delivery lag <=60000 ms, <=8192 pending observations (conservative grid bound `floor(maxLag/periodMs)+1`, reject incompatible parameters before run). Stream generation with bounded pending priority queue, no preallocate all samples. All ranges/overflow checks before changing active selection, invalid/unsupported version and oversized inputs fail atomically. Finite reasonable virtual speed and positive finite measurement scale, enforce no overflow during interpolation/quantization/integration; decide explicit physical-input bound only if needed (synthetic high values may be useful for stress fixtures).
+
+
+Поле timing необязательно, по умолчанию staleMs=1000, gapMs=2000. Для SIM 0 < staleMs ≤ gapMs, целые ms. Дедлайны наблюдения S и G+1 ns, sample до таймера. Фактические настройки выводятся в status и summary. Применяется SplitMix64 и порядок [C5](../../../todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/C5_REVIEW.md) с ULong, generatorVersion=1. При отключении удалить очередь, на reconnect увеличить epoch sim.speed. Не переполнять Long ns при расчёте horizon и deadline. Остановка часов после max(duration, last pending delivery). В summary отдельно время последнего принятого наблюдения, эталон на нём, полный эталон и непокрытый хвост.

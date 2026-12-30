@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "urban-trip-001",
+  "seed": "12345",
+  "speedProfile": [
+    {
+      "timeMs": 0,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 10000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 40000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 50000,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 80000,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 90000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 150000,
+      "speedMps": 10
+    },
+    {
+      "timeMs": 160000,
+      "speedMps": 0
+    },
+    {
+      "timeMs": 220000,
+      "speedMps": 0
+    }
+  ],
+  "sampling": {
+    "periodMs": 200,
+    "latencyMs": 80,
+    "jitterMs": 20,
+    "quantizationStepMps": 0.2777777777777778,
+    "speedScale": 1.01
+  },
+  "faults": [
+    {
+      "type": "DROP",
+      "fromMs": 20000,
+      "toMs": 21200
+    },
+    {
+      "type": "DISCONNECT",
+      "fromMs": 120000,
+      "toMs": 125000
+    },
+    {
+      "type": "DELAY",
+      "fromMs": 130000,
+      "toMs": 131000,
+      "extraDelayMs": 500
+    }
+  ]
+}

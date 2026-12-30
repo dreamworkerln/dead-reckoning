@@ -6,11 +6,11 @@
 {
   "id": "TODO_004",
   "title": "P0-C: симулятор поездки и Linux CLI/JSONL RPC",
-  "design": "DRAFT",
-  "execution": "OPEN",
+  "design": "ACCEPTED",
+  "execution": "IN_PROGRESS",
   "verification": "NOT_RUN",
   "created": "2026-12-28",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "architecture_coverage": {
     "impact": "CHANGE",
     "mechanisms": [
@@ -110,7 +110,7 @@
 
 Локальная проверка дерева поверх HEAD `cea668f3025755a045967dbe5176aa358ac0820f`, 2026-12-28: `navigation-core/src` и `host-tools/src` содержат инфраструктурные smoke/Main и тесты, новых механизмов C нет. Активны TODO_001 (design), TODO_002 (build), TODO_003 (core); другой active/archive implementation task C не обнаружен, review management not activated. Reuse уже зарегистрированного trip-simulator и существующих owners A/B, JSONL transport — host-tools boundary согласно P0 execution, не вводить второго engine. Remote не проверялся. Перед реализацией повторить Consistency Gate по фактическому состоянию B и соседней работе.
 
-## Acceptance Criteria (proposed)
+## Acceptance Criteria
 
 Канонические D1-S01–03/C01–02 из [DR-1D](../../docs/requirements/DR-1D.md) и L3 определяют требования; software C не заменяет hardware/Android gates. Предлагаемые группы критериев:
 
@@ -133,6 +133,10 @@
 
 Draft assessment CHANGE: реализуются уже зарегистрированный trip-simulator и host boundary общего execution model, B mechanisms reuse без копирования. L1/L2/L3 доступны из Scope; L4 C отсутствует (инфраструктурные smoke, не feature). При реализации обновлять source/tests/evidence links и проверять оба направления L1–L4 для затронутого scope. NOT_RUN, проверка структуры не доказывает архитектурную полноту.
 
-## Решение владельца / next action
+## Решение владельца
 
-C1 scope scripted SIM, C2 восемь факторов, C3 виртуальное время и CLI, C4 JSONL RPC и Long auto-increment принцип согласованы 2026-12-28. C5 точная схема/лимиты и эти AC пока на принятии. DRAFT / OPEN / NOT_RUN, hard dependency TODO_003. Не разрешение на код; после принятия карточки и prerequisite отдельное поручение владельца. Технический review можно запросить у Codex без вмешательства в нынешний P0-A/P0-B. Не блокировать design следующих пакетов.
+2026-12-30 владелец принял C5 и AC-01–07 с [уточнениями](evidence/C5_REVIEW.md) через ChatGPT («принимаем»), затем прямо поручил реализацию. TODO_003 CLOSED, dev f2552f0. Предыдущий проект — [обсуждение C5](../TODO_001_INITIAL_DESIGN/TODO.md#вопрос-c5-окончательный-формат-сценария-v1-proposal).
+
+## Consistency Gate
+
+Сверены L1, L2/L3 trip-simulator, P0_EXECUTION, границы P0-B и offline host-tools. Используем единственный SessionEngine и нормализованные Observation.Speed, не добавляем второй навигатор. Сценарий не зависит от route. G/H и D вне scope. Контракт v1 фиксируется до кода.

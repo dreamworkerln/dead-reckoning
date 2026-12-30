@@ -1,6 +1,5 @@
 package org.deadreckoning.host
 
-import org.deadreckoning.core.BuildSmoke
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.io.ByteArrayOutputStream
@@ -8,15 +7,15 @@ import java.io.PrintStream
 
 class MainTest {
     @Test
-    fun printsCoreMarker() {
+    fun reportsInvalidCommand() {
         val original = System.out
         val output = ByteArrayOutputStream()
         try {
             System.setOut(PrintStream(output))
-            main()
+            assertEquals(2, runCli(emptyList(), System.`in`, output))
         } finally {
             System.setOut(original)
         }
-        assertEquals(BuildSmoke.MESSAGE, output.toString().trim())
+        assertEquals("", output.toString().trim())
     }
 }
