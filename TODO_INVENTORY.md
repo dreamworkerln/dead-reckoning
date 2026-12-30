@@ -17,7 +17,7 @@ No tasks scheduled.
 | [TODO_002](todos/TODO_002_P0_A_BUILD_CI/TODO.md) | P0-A: инфраструктура Kotlin/JVM и Android, единый CI | ACCEPTED | CLOSED | PASS | — |
 | [TODO_003](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) | P0-B: вычислительное ядро DR-1D | ACCEPTED | CLOSED | PASS | — |
 | [TODO_004](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) | P0-C: симулятор поездки и Linux CLI/JSONL RPC | ACCEPTED | CLOSED | PASS | — |
-| [TODO_005](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md) | P0-D: checkpoint, журнал поездок и детерминированный Replay | DRAFT | OPEN | NOT_RUN | READY |
+| [TODO_005](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md) | P0-D: checkpoint, журнал поездок и детерминированный Replay | DRAFT | IN_PROGRESS | NOT_RUN | READY |
 | [TODO_006](todos/TODO_006_P0_E_ROUTE_INPUT/TODO.md) | P0-E: редактор и импорт маршрутов Яндекс/OSM | DRAFT | OPEN | NOT_RUN | READY |
 | [TODO_007](todos/TODO_007_P0_F_ANDROID_RUNTIME/TODO.md) | P0-F: Android UI, SIM и runtime | DRAFT | OPEN | NOT_RUN | WAITING |
 | [TODO_008](todos/TODO_008_P0_G_OBD_PREFLIGHT/TODO.md) | P0-G: аппаратный OBD preflight на Linux | ACCEPTED | PARTIAL | PARTIAL | READY |

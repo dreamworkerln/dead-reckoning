@@ -7,10 +7,10 @@
   "id": "TODO_005",
   "title": "P0-D: checkpoint, журнал поездок и детерминированный Replay",
   "design": "DRAFT",
-  "execution": "OPEN",
+  "execution": "IN_PROGRESS",
   "verification": "NOT_RUN",
   "created": "2026-12-28",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "architecture_coverage": {
     "impact": "CHANGE",
     "mechanisms": [
@@ -118,7 +118,7 @@
 
 ## Reuse / Deduplication
 
-На локальном checkout поверх `cea668f3025755a045967dbe5176aa358ac0820f`, 2026-12-28: исходники navigation-core/host-tools — infrastructure smoke, отдельный recorder/replay не обнаружен; TODO_001 design, TODO_002 infra, TODO_003 core, TODO_004 SIM/CLI, ни одна не дублирует D. Review management не активирован, remote не проверялся. Reuse уже зарегистрированного recorder-replay; отдельные checkpoint/streams/CLI — части существующих owners, не новые L1. Перед кодом повторить Consistency Gate по принятым версиям B/C.
+2026-12-30 · База dev `99a8040cf4ff15912d6d61911ba5ff09c2f55740`. TODO_003 и TODO_004 CLOSED. В [SessionEngine](../../navigation-core/src/main/kotlin/org/deadreckoning/core/SessionEngine.kt) используются Snapshot, Input, Response, accept и restore. [Simulation](../../navigation-core/src/main/kotlin/org/deadreckoning/simulation/Simulation.kt) — источник синтетических входов и ожидаемых результатов. [Channel](../../host-tools/src/main/kotlin/org/deadreckoning/host/Channel.kt) и [Protocol](../../host-tools/src/main/kotlin/org/deadreckoning/host/Protocol.kt) задают рамки транспорта. Согласовать общие JSON-примитивы для JVM и host-tools с сохранением границ модулей. Для state нужны отдельные ограничения и строгие проверки. Постоянное хранилище и reader Replay на принятой базе отсутствуют.
 
 ## Acceptance Criteria (proposed)
 
@@ -145,6 +145,11 @@
 
 Draft CHANGE for recorder-replay, reuse of registered B/C owners, Android runtime affected interface only. L1/L2/L3 linked in Scope; production D absent, no verification or implementation claim. Before implementation accept relevant scope and before closure check bidirectional L1–L4 with actual revision/evidence. Result NOT_RUN.
 
-## Решение владельца / next action
+## Решение владельца от 2026-12-28
 
-2026-12-28 владелец принял D1 checkpoint 10 с, D2 aggregate metrics, D3 diagnostics, D4 EXACT/COMPARE, D5 GZIP/quotas/retention. Конкретная implementation карточка и detailed schemas/technical parameters на согласовании; DRAFT / OPEN / NOT_RUN. Зависимости B/C обязательны. Не разрешение на код; Codex review после текущего A/B/C по отдельному поручению.
+2026-12-28 владелец принял D1 checkpoint 10 с, D2 основные метрики, D3 диагностику, D4 EXACT/COMPARE, D5 GZIP и квоты. Первоначальный статус DRAFT / OPEN / NOT_RUN.
+
+
+## Переход к P0-D
+
+2026-12-30 · Владелец принял P0-C и разрешил переход к P0-D. Зависимости [B](../TODO_003_P0_B_NAVIGATION_CORE/TODO.md) и [C](../TODO_004_P0_C_SIM_HOST_CLI/TODO.md) выполнены. Начато проектирование. [D6 · проект контракта v1](evidence/D6_PROPOSAL.md) связывает AC-01–09 с действующим ядром и протоколом. D1–D5 действуют. На рассмотрение вынесены scope, AC-01–09, формат v1, числовая политика и лимиты. Дальнейшая реализация начинается с AC-01/02 после принятия карточки и технических параметров.

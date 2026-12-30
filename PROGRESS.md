@@ -14,7 +14,7 @@ Starter из agent-driven-development dev 43b9544 ранее установле�
 
 [TODO_004 P0-C](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) — ACCEPTED / CLOSED / PASS. [Приёмка](todos/TODO_004_P0_C_SIM_HOST_CLI/evidence/ACCEPTANCE.md) на `e07c4f9`, REVIEW_007 GREEN.
 
-[TODO_005 P0-D](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md) — DRAFT / OPEN / NOT_RUN; checkpoint, профили, сжатое хранение, EXACT/COMPARE Replay; зависит от TODO_003/004. Card scope/AC и exact schemas ожидают принятия.
+[TODO_005 P0-D](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md) — DRAFT / IN_PROGRESS / NOT_RUN. Обе зависимости закрыты. Согласовать AC-01–09 и [предложение D6](todos/TODO_005_P0_D_RECORDER_REPLAY/evidence/D6_PROPOSAL.md).
 
 [TODO_006 P0-E](todos/TODO_006_P0_E_ROUTE_INPUT/TODO.md) — DRAFT / OPEN / NOT_RUN; route editor, два URL-адаптера и локальная библиотека, зависит от TODO_003. Конкретные AC и adapter/storage API ожидают принятия.
 
@@ -53,7 +53,7 @@ Starter из agent-driven-development dev 43b9544 ранее установле�
 
 ## Next Action
 
-Текущий этап — [TODO_005 P0-D](todos/TODO_005_P0_D_RECORDER_REPLAY/TODO.md). Согласовать AC-01–09 и форматы восстановления, хранения и Replay.
+Согласовать [D6](todos/TODO_005_P0_D_RECORDER_REPLAY/evidence/D6_PROPOSAL.md) и девять критериев P0-D. Первая реализация после согласования — checkpoint и проверка отказов при сохранении.
 
 P0-I: владелец принял [I1 матрицу](docs/requirements/DR-1D.md#матрица-интеграционной-приёмки-i1) и [I2 дорожную методологию](docs/requirements/DR-1D.md#дорожные-испытания-и-критерии-точности-i2). Принят [I3 итоговый gate](docs/requirements/DR-1D.md#итоговая-матрица-доказательств-и-gate-завершения-p0-i3) и [TODO_010 I](todos/TODO_010_P0_I_INTEGRATION_ACCEPTANCE/TODO.md) DRAFT/OPEN/NOT_RUN, A–H hard deps. Декомпозиция A–I согласована; C5/G2 и карточки/параметры отдельно. Владелец поручил коллеге код по принятому P0; начать с завершения A, затем B и остальные пакеты после принятия карточки и выполнения hard deps. См. [решение I3](todos/TODO_001_INITIAL_DESIGN/TODO.md#вопрос-i3-окончательная-матрица-доказательств-и-gate-завершения-p0-решение-владельца).
 
