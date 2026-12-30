@@ -8,10 +8,10 @@
   "origin_findings": ["REVIEW_004/F001", "REVIEW_004/F002", "REVIEW_004/F003"],
   "title": "P0-B: вычислительное ядро DR-1D",
   "design": "ACCEPTED",
-  "execution": "IMPLEMENTED",
+  "execution": "CLOSED",
   "verification": "PASS",
   "created": "2026-12-28",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "architecture_coverage": {
     "impact": "CHANGE",
     "mechanisms": [
@@ -61,25 +61,25 @@
       "id": "CORE_UNIT",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/CORE.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "CORE_DETERMINISM",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/CORE.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "QUALITY",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/CORE.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     },
     {
       "id": "LOCAL_FULL",
       "required": true,
       "result": "PASS",
-      "evidence": "evidence/CORE.md"
+      "evidence": "evidence/ACCEPTANCE.md"
     }
   ]
 }
@@ -128,7 +128,7 @@ CHANGE · PASS. Для measurement-coordination, vehicle-odometry, route-input �
 
 ## Result
 
-AC-01–08 реализованы и проверены локально. [Итоговые отчёты](evidence/CORE.md). Следующий шаг — приёмка владельцем.
+AC-01–08 реализованы и проверены локально. [Итоговые отчёты](evidence/CORE.md). Владелец принял результат 2026-12-30.
 
 ## Решение владельца / next action
 
@@ -136,4 +136,8 @@ AC-01–08 реализованы и проверены локально. [Ит�
 
 ## REVIEW_004 · повторная проверка
 
-[REVIEW_004](../../reviews/REVIEW_004_P0_B_CORE/REVIEW.md) RED на 8e2af4e. Прежняя проверка покрывала исходный набор AC. Три замечания отслеживаются здесь до независимой перепроверки. IndependentBoundaryTest и LifetimeTest расширяют CORE_UNIT и CORE_DETERMINISM. Для чистого эталона после OffRoute нужна новая поездка с prepare и Start, сохранение профиля остаётся за внешним слоем.
+[REVIEW_004](../../reviews/REVIEW_004_P0_B_CORE/REVIEW.md) RED на 8e2af4e. Прежняя проверка покрывала исходный набор AC. Три замечания отслеживаются здесь по итогам независимой перепроверки. IndependentBoundaryTest и LifetimeTest расширяют CORE_UNIT и CORE_DETERMINISM. Для чистого эталона после OffRoute нужна новая поездка с prepare и Start, сохранение профиля остаётся за внешним слоем.
+
+## Приёмка владельца
+
+2026-12-30 владелец принял P0-B на cdc1d0fe527f38be6b5d4f7e94b9e7d35575959e и поручил переход к P0-C. [REVIEW_005](../../reviews/REVIEW_005_P0_B_RE_REVIEW/REVIEW.md) подтвердило устранение всех блокеров. [Итоговые проверки](evidence/ACCEPTANCE.md).

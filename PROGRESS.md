@@ -10,7 +10,7 @@ Starter из agent-driven-development dev 43b9544 ранее установле�
 
 [TODO_002 P0-A](todos/TODO_002_P0_A_BUILD_CI/TODO.md) — ACCEPTED / PARTIAL / INCONCLUSIVE; локальная targeted Gradle проверка прошла по отчёту коллеги, Full заблокирован quality_pending; [evidence](todos/TODO_002_P0_A_BUILD_CI/evidence/PARTIAL_CHECKPOINT.md).
 
-[TODO_003 P0-B](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) — ACCEPTED / IN_PROGRESS. Kotlin/JVM: маршрут, измерения, одометрия, корректировка и прогнозы. Проверка на синтетических данных.
+[TODO_003 P0-B](todos/TODO_003_P0_B_NAVIGATION_CORE/TODO.md) — ACCEPTED / CLOSED / PASS. Kotlin/JVM: маршрут, измерения, одометрия, корректировка и прогнозы. Проверка на синтетических данных.
 
 [TODO_004 P0-C](todos/TODO_004_P0_C_SIM_HOST_CLI/TODO.md) — DRAFT / OPEN / NOT_RUN; сценарий/SIM, host CLI/RPC и AC; зависит от TODO_003. Формат C5 и конкретные AC ожидают утверждения.
 
@@ -126,3 +126,5 @@ PR [#1](https://github.com/dreamworkerln/dead-reckoning/pull/1), head 9a6072ec94
 ### 2026-12-28 · Независимое ревью P0-A PR #1
 
 [REVIEW_001](reviews/REVIEW_001_P0_A_PR1/REVIEW.md) COMPLETE/RED, target 9a6072ec944665be9a9859779026ce215d941a42, actual base f4f1e9256ad8f14197ce2291f801669fd54b3756. GitHub подтвердил PR уже merged e16ad96d2b6aded73f0ab575a177d4b8c84de7d8 (владелец, по сообщению Codex), actual server Full successful; exact source equivalence checked. 4 blocking findings: versioned normative baseline absent, graph gate bypass, parity test blind spot, Detekt blocks approved complexity=15. Independent archive checks and analyzer fixtures, wrapper checksum verification. Предстоит согласованное устранение замечаний и повторный review; A не закрыта этим ревью; G independent, hardware при отдельном разрешении. No source fix, remote CI, merge or publication by reviewer.
+
+2026-12-30 · Владелец принял P0-B cdc1d0fe527f38be6b5d4f7e94b9e7d35575959e после REVIEW_005. [Проверки](todos/TODO_003_P0_B_NAVIGATION_CORE/evidence/ACCEPTANCE.md). Следующая задача P0-C.
